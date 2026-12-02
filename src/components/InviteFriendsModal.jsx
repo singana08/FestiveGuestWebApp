@@ -4,7 +4,10 @@ import { useGoogleLogin } from '@react-oauth/google';
 import { X, Search, UserPlus, Send, Users, Copy, Check, MessageCircle, Mail, PartyPopper } from 'lucide-react';
 import api from '../utils/api';
 
-const GOOGLE_READY = !!import.meta.env.VITE_GOOGLE_CLIENT_ID;
+// Importing Google contacts asks for contacts.readonly, a sensitive permission: a public app needs Google's
+// verification review for it, or users see an "unverified app" warning. Off until that review is done; the invite
+// link and WhatsApp work without it. To turn it on: !!import.meta.env.VITE_GOOGLE_CLIENT_ID
+const GOOGLE_READY = false;
 
 // The inline styles below use the old light theme's variables; the dark card sets them to the dark palette.
 const DARK = { '--text': '#fff7f0', '--text-light': 'rgba(255,240,230,0.74)', '--text-muted': 'rgba(255,240,230,0.55)', '--border': 'rgba(255,255,255,0.14)', '--surface': 'rgba(255,255,255,0.06)', '--background': 'rgba(18,10,31,0.6)', '--primary': '#ffc163' };
