@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import {
   MapPin, ArrowRight, Home as HomeIcon, Megaphone, PartyPopper, GraduationCap, Briefcase, Stethoscope, TrainFront, Users,
@@ -55,9 +55,13 @@ export default function CityStay({ user }) {
   }, [data, c]);
 
   if (!c) return <NotFound />;
+  if (slug !== c.slug) return <Navigate to={`/stay/${c.slug}`} replace />; // one standard address per city
   const looking = (data?.trips || []).find((t) => c.match.some((m) => same(t.city, m)))?.count || 0;
-  // members go to the board to post or message; visitors join first, the same way as on Explore
-  const join = (role) => (user ? navigate('/posts') : setJoinAs(role));
+  // Members open the board on this city (a guest sees stays here, a host the guests coming here); visitors join first,
+  // the same way as on Explore.
+  const isHost = !!user && (user.userType || user.role) === 'Host';
+  const openBoard = () => navigate(`/posts?city=${encodeURIComponent(c.name)}`);
+  const join = (role) => (user ? openBoard() : setJoinAs(role));
 
   return (
     <MotionConfig reducedMotion="user">
@@ -70,8 +74,12 @@ export default function CityStay({ user }) {
               <h1 className="hm-h2">Temporary stay in {c.name}, <span className="hm-gradient-text">with a local host</span></h1>
               <p className="hm-lead">{c.intro}</p>
               <div className="hm-cta-row">
-                <button type="button" className="hm-btn hm-btn-primary" onClick={() => join('Guest')}>Find a stay in {c.name} <ArrowRight size={18} /></button>
-                <button type="button" className="hm-btn hm-btn-glass" onClick={() => join('Host')}><HomeIcon size={18} /> Host in {c.name}</button>
+                {isHost ? (
+                  <button type="button" className="hm-btn hm-btn-primary" onClick={openBoard}>See who’s coming to {c.name} <ArrowRight size={18} /></button>
+                ) : (
+                  <button type="button" className="hm-btn hm-btn-primary" onClick={() => join('Guest')}>Find a stay in {c.name} <ArrowRight size={18} /></button>
+                )}
+                {!user && <button type="button" className="hm-btn hm-btn-glass" onClick={() => join('Host')}><HomeIcon size={18} /> Host in {c.name}</button>}
               </div>
               <p className="cs-free">Free during our launch: no subscription, no fees.</p>
             </div>
@@ -119,7 +127,7 @@ export default function CityStay({ user }) {
                     <strong>No hosts listed in {c.name} yet</strong>
                     <p>Post when you’re coming and why, and hosts in {c.name} will see it. Live here? Be one of the first hosts.</p>
                   </div>
-                  <button type="button" className="hm-btn hm-btn-primary" onClick={() => join('Guest')}>Post my trip</button>
+                  <button type="button" className="hm-btn hm-btn-primary" onClick={() => join('Guest')}>{isHost ? `See who’s coming to ${c.name}` : 'Post my trip'}</button>
                 </div>
               )}
             </div>

@@ -62,4 +62,7 @@ export const CITIES = [
   },
 ];
 
-export const cityBySlug = (slug) => CITIES.find((c) => c.slug === slug);
+// However the address is typed: /stay/Rajahmundry, /stay/RAJAMAHENDRAVARAM, /stay/bezawada... (letters only, any case,
+// the city's other names too). The page then moves to the one standard address, /stay/<slug>.
+const letters = (s) => (s || '').toLowerCase().replace(/[^a-z]/g, '');
+export const cityBySlug = (slug) => CITIES.find((c) => c.slug === letters(slug) || c.match.some((m) => letters(m) === letters(slug)));

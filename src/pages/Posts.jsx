@@ -220,6 +220,19 @@ const Posts = () => {
   const currentSearch = !isHost && need?.city ? searches.find((h) => sameSearch(h, need)) : null;
   const myPlaces = [...new Set(shownSearches.map((h) => h.city))]; // first in the city picker
 
+  // Arriving from a city page (/stay/<city>) as ?city=Rajahmundry: show that place as if searched for, then drop the
+  // parameter so a refresh doesn't redo it. A guest sees stays there (their own earlier search for it, if any, with
+  // its dates); a host sees the guests heading there.
+  const cityParam = searchParams.get('city');
+  useEffect(() => {
+    if (!cityParam) return;
+    const earlier = !isHost && searches.find((h) => h.what === 'stay' && h.city.toLowerCase() === cityParam.toLowerCase());
+    if (earlier) openSearch(earlier);
+    else saveNeed(isHost ? { what: 'any', cities: [cityParam], when: 'any' } : { what: 'stay', city: cityParam, date: '', people: 1, nights: 1 });
+    setSearchParams((p) => { const next = new URLSearchParams(p); next.delete('city'); return next; }, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per arrival from a city page
+  }, [cityParam]);
+
   // Sponsored cards for the cities being browsed, else the member's own city and hosting cities.
   const [ads, setAds] = useState([]);
   const adCities = [...new Set(needCities.length ? needCities : [...citiesInLocation(user?.location), ...hostingCities])].join(',');
