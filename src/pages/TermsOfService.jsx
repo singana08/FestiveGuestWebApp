@@ -1,11 +1,12 @@
 import React from 'react';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import LegalToc from '../components/LegalToc';
 import '../styles/InfoPages.css';
 import { Link } from 'react-router-dom';
 
 const TermsOfService = () => {
-  useSEO({ title: 'Terms of Service', description: 'Terms and conditions for using FestiveGuest, the trusted local host platform for travellers across India.' });
+  useSEO(PAGES['/terms-of-service']);
   return (
     <div className="legal-document">
       <div className="container">

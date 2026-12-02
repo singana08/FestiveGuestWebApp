@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Mail, Lock, Eye, EyeOff, Key, ArrowRight, Check, AlertTriangle, X, Sparkles } from 'lucide-react';
@@ -39,7 +40,7 @@ const Seg = ({ id, options, value, onChange }) => (
 );
 
 const Login = ({ setUser }) => {
-  useSEO({ title: 'Log In', description: 'Log in to FestiveGuest to connect with a trusted local host in India, or manage your host profile.' });
+  useSEO(PAGES['/login']);
   const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { ShieldCheck, AlertTriangle, LifeBuoy, ArrowRight } from 'lucide-react';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import '../styles/Register.css';
 import '../styles/InfoPages.css';
 
@@ -23,7 +24,7 @@ const REMINDERS = [
 ];
 
 const SafetyGuidelines = () => {
-  useSEO({ title: 'Safety Guidelines', description: 'Safety guidelines for staying with or becoming a trusted local host in India — verification, best practices, and guest safety tips.' });
+  useSEO(PAGES['/safety-guidelines']);
   return (
     <MotionConfig reducedMotion="user">
       <div className="ip">

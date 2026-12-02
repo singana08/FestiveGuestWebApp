@@ -14,6 +14,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { homeCopy } from '../i18n/homeCopy';
 import { sankrantiCopy } from '../i18n/sankrantiCopy';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import '../styles/Home.css';
 
 // Line icons for the tiles (the copy keeps its emoji as the key, so both languages share them).
@@ -212,10 +213,7 @@ const HeroScene = ({ s, interactive }) => {
 };
 
 const Home = ({ user }) => {
-  useSEO({
-    title: 'Find a Trusted Local Host Across India',
-    description: 'A community network for interviews, hospital visits, job joining, exams, festivals, and life transitions. Connect with a trusted local host anywhere in India.',
-  });
+  useSEO(PAGES['/']);
   const { language, t } = useLanguage();
   const c = homeCopy[language] || homeCopy.en;
   const navigate = useNavigate();

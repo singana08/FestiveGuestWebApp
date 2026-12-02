@@ -1,11 +1,12 @@
 import React from 'react';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import LegalToc from '../components/LegalToc';
 import '../styles/InfoPages.css';
 import { Link } from 'react-router-dom';
 
 const PrivacyPolicy = () => {
-  useSEO({ title: 'Privacy Policy', description: "How FestiveGuest, India's trusted local host platform, collects, uses, and protects your data." });
+  useSEO(PAGES['/privacy-policy']);
   return (
     <div className="legal-document">
       <div className="container">

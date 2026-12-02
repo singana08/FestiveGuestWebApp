@@ -6,6 +6,7 @@ import {
   Search, X, LifeBuoy, Wrench, AlertTriangle, Check,
 } from 'lucide-react';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import { useLanguage } from '../i18n/LanguageContext';
 import api from '../utils/api';
 import '../styles/Register.css';
@@ -33,7 +34,7 @@ const AccordionItem = ({ icon, question, children, open, onToggle }) => (
 );
 
 const Help = () => {
-  useSEO({ title: 'Help & Support', description: 'Get help using FestiveGuest to find or become a trusted local host in India — registration, safety, your account and more.' });
+  useSEO(PAGES['/help']);
   const { t } = useLanguage();
   const [feedback, setFeedback] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);

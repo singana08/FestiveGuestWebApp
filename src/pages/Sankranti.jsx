@@ -14,6 +14,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { sankrantiCopy } from '../i18n/sankrantiCopy';
 import { homeCopy } from '../i18n/homeCopy';
 import useSEO from '../hooks/useSEO';
+import { PAGES } from '../seo/pages';
 import '../styles/Home.css';
 import '../styles/Sankranti.css';
 
@@ -61,17 +62,11 @@ const MugguMark = ({ size = 48 }) => (
  * kites, Kanuma — then the page turns to joining. Desktop shows it at full size (not the site's usual 75–90%).
  */
 export default function Sankranti({ user }) {
-  const { language, setLanguage, t } = useLanguage();
-  const lang = language === 'te' ? 'te' : 'en';
-  // Telugu first: the first time in a visit, the site switches to Telugu; after that the top bar's choice holds.
-  useEffect(() => {
-    if (sessionStorage.getItem('sk-telugu-first')) return;
-    sessionStorage.setItem('sk-telugu-first', '1');
-    setLanguage('te');
-  }, [setLanguage]);
+  const { language, t } = useLanguage();
+  const lang = language === 'te' ? 'te' : 'en'; // the top bar's choice, like every other page
   const c = sankrantiCopy[lang];
   const home = homeCopy[lang] || homeCopy.en;
-  useSEO({ title: c.seoTitle, description: c.seoDesc });
+  useSEO({ title: c.seoTitle, description: c.seoDesc, image: PAGES['/sankranti'].image });
 
   useEffect(() => {
     if (document.getElementById('font-serif-telugu')) return;

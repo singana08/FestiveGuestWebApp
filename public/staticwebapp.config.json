@@ -22,6 +22,26 @@
       "rewrite": "/sankranti.html"
     },
     {
+      "route": "/help",
+      "rewrite": "/help.html"
+    },
+    {
+      "route": "/safety-guidelines",
+      "rewrite": "/safety-guidelines.html"
+    },
+    {
+      "route": "/privacy-policy",
+      "rewrite": "/privacy-policy.html"
+    },
+    {
+      "route": "/terms-of-service",
+      "rewrite": "/terms-of-service.html"
+    },
+    {
+      "route": "/login",
+      "rewrite": "/login.html"
+    },
+    {
       "route": "/*",
       "serve": "/index.html",
       "statusCode": 200

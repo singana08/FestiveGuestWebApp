@@ -10,6 +10,7 @@ export const LanguageProvider = ({ children }) => {
 
   useEffect(() => {
     localStorage.setItem('language', language);
+    document.documentElement.lang = language; // so screen readers and search engines know which language is showing
   }, [language]);
 
   const t = (key) => {
