@@ -1,0 +1,10 @@
+/* The handshake emblem (Figures.jsx). Its parent must be a size container (container-type: inline-size). */
+.fg-emblem { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.fg-emblem svg { width: 46%; overflow: visible; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5)); }
+.fg-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 4; }
+.fg-ring { fill: none; stroke: url(#fg-ring); stroke-width: 4; stroke-linecap: round; }
+.fg-ring--gold { stroke: url(#fg-ring-gold); }
+.fg-o, .fg-g { fill: none; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+/* their colours come from Figures.jsx (gold first in the Sankranti film, then the brand orange and green) */
+.fg-lights { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.fg-light { position: absolute; width: 1.1cqw; height: 1.1cqw; margin: -0.55cqw; border-radius: 50%; box-shadow: 0 0 1.2cqw currentColor; }

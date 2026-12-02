@@ -3,7 +3,7 @@ import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   Plus, LayoutGrid, Map as MapIcon, HelpCircle, Gift, Megaphone,
-  MapPin, Sparkles, RefreshCw, Trash2, AlertTriangle, Compass,
+  MapPin, Sparkles, RefreshCw, Trash2, AlertTriangle, Compass, ChevronDown,
 } from 'lucide-react';
 import postsService from '../utils/postsService';
 import locationService from '../utils/locationService';
@@ -14,7 +14,7 @@ import useSEO from '../hooks/useSEO';
 import PostCard from '../components/posts/PostCard';
 import CityMap from '../components/posts/CityMap';
 import SortMenu from '../components/posts/SortMenu';
-import { NeedCard, HostNeedCard, NeedSummary, PostTripNudge } from '../components/posts/NeedSearch';
+import { NeedCard, HostNeedCard, NeedSummary, PostTripNudge, RecentSearches } from '../components/posts/NeedSearch';
 import UpcomingTrip from '../components/UpcomingTrip';
 import PostFormModal from '../components/posts/PostFormModal';
 import ProfileModal from '../components/posts/ProfileModal';
@@ -50,6 +50,9 @@ const mapHostPost = (post, fallbackName) => ({
   userName: post.userName || fallbackName || 'Unknown', userId: post.userId, userType: 'Host',
   createdAt: new Date(post.createdAt), status: post.status, commenceDate: post.commenceDate, userVerified: !!post.userVerified, poster: post.poster || null,
 });
+
+// A guest keeps one saved search per place and kind of search (a stay in Hyderabad, a guide in Hyderabad).
+const sameSearch = (a, b) => a.what === b.what && a.city.trim().toLowerCase() === b.city.trim().toLowerCase();
 
 // Upcoming trips by date, then flexible ones, then past trips (most recent first).
 const soonestKey = (p) => { const d = daysUntil(p.planningDate); return d === null ? [1, 0] : d >= 0 ? [0, d] : [2, -d]; };
@@ -93,10 +96,24 @@ const Posts = () => {
   // What the member is looking for (Home's search). Remembered per member, so a return visit lands on the results.
   const needKey = `fg-need:${user?.userId}`;
   const [need, setNeed] = useState(() => { try { return JSON.parse(localStorage.getItem(needKey)); } catch { return null; } });
-  const [editingNeed, setEditingNeed] = useState(false);
+  const [editingNeed, setEditingNeed] = useState(false); // false, true (edit this search) or 'new' (a fresh one)
+  // A guest's searches, one per place and kind (newest first; starred ones kept for good): see RecentSearches.
+  // ponytail: kept in this browser only, like the current search; move to the account if members ask for it on every device.
+  const searchesKey = `fg-searches:${user?.userId}`;
+  const [searches, setSearches] = useState(() => {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(searchesKey)) || []; } catch { /* a broken entry starts the list again */ }
+    return need?.city && !isHost && !list.some((h) => sameSearch(h, need)) ? [{ ...need, pinned: false, at: Date.now() }, ...list] : list;
+  });
+  const storeSearches = (list) => { setSearches(list); localStorage.setItem(searchesKey, JSON.stringify(list)); };
   const [priceFilter, setPriceFilter] = useState(0);
   const [sort, setSort] = useState(null);
   const [view, setView] = useState('cards');
+  // My posts can be grouped (by place, date, guests, need); the choice is remembered, and groups fold away.
+  const groupKey = `fg-group:${user?.userId}`;
+  const [groupBy, setGroupByState] = useState(() => localStorage.getItem(groupKey) || 'none');
+  const setGroupBy = (g) => { setGroupByState(g); localStorage.setItem(groupKey, g); };
+  const [folded, setFolded] = useState({});
 
   const [form, setForm] = useState({ open: false, key: 0 });
   const [deletingPost, setDeletingPost] = useState(null);
@@ -186,7 +203,22 @@ const Posts = () => {
   const postedTrip = !isHost && need?.city && myTrips.find((p) => (p.needType || 'stay') === need.what
     && (p.location || '').split(',')[0].trim().toLowerCase() === need.city.toLowerCase()
     && String(p.planningDate || p.visitingDate || '').slice(0, 10) === (need.date || ''));
-  const saveNeed = (n) => { setNeed(n); setEditingNeed(false); localStorage.setItem(needKey, JSON.stringify(n)); window.scrollTo(0, 0); };
+  const saveNeed = (n) => {
+    setNeed(n); setEditingNeed(false); localStorage.setItem(needKey, JSON.stringify(n)); window.scrollTo(0, 0);
+    // a guest's search with a place joins their searches (replacing the older one for that place, keeping its star)
+    if (isHost || !n.city) return;
+    const old = searches.find((h) => sameSearch(h, n));
+    const entry = { what: n.what, city: n.city, date: n.date || '', people: n.people, nights: n.nights, pinned: !!old?.pinned, at: Date.now() };
+    const rest = searches.filter((h) => !sameSearch(h, n));
+    storeSearches([entry, ...rest.filter((h) => h.pinned).slice(0, 8), ...rest.filter((h) => !h.pinned).slice(0, entry.pinned ? 6 : 5)]);
+  };
+  const shownSearches = [...searches.filter((h) => h.pinned), ...searches.filter((h) => !h.pinned)];
+  const togglePin = (h) => storeSearches(searches.map((x) => (sameSearch(x, h) ? { ...x, pinned: !x.pinned } : x)));
+  const removeSearch = (h) => storeSearches(searches.filter((x) => !sameSearch(x, h)));
+  // an old search opens as it was, except a date that has passed, which becomes flexible
+  const openSearch = (h) => saveNeed({ what: h.what, city: h.city, date: h.date && h.date >= new Date().toISOString().slice(0, 10) ? h.date : '', people: h.people, nights: h.nights });
+  const currentSearch = !isHost && need?.city ? searches.find((h) => sameSearch(h, need)) : null;
+  const myPlaces = [...new Set(shownSearches.map((h) => h.city))]; // first in the city picker
 
   // Sponsored cards for the cities being browsed, else the member's own city and hosting cities.
   const [ads, setAds] = useState([]);
@@ -232,6 +264,13 @@ const Posts = () => {
     for (const p of baseFiltered) for (const city of new Set(citiesInLocation(p.location))) if (CITY_COORDS[city]) counts[city] = (counts[city] || 0) + 1;
     return counts;
   }, [baseFiltered]);
+
+  // how many posts each city has, for the guest's city picker ("Hosts here now")
+  const postsPerCity = useMemo(() => {
+    const n = {};
+    for (const p of posts) for (const ci of new Set(citiesInLocation(p.location))) n[ci] = (n[ci] || 0) + 1;
+    return n;
+  }, [posts]);
 
   const stats = useMemo(() => {
     const weekAgo = Date.now() - 7 * 86400000;
@@ -345,6 +384,35 @@ const Posts = () => {
   const showNudge = !isHost && !!activeNeed && !loading && !loadError && (results.length < 3 || activeNeed.what === 'guide');
   const sortOptions = viewingTrips ? [['soonest', c.sortSoonest], ['newest', c.sortNewest]] : [['newest', c.sortNewest], ['price', c.sortPrice]];
 
+  // My posts, grouped. Each group keeps the sort order. A trip's date groups by travel month (flexible dates, then past
+  // trips, last); a host post's by the month it's available from (already available: "Available now", first).
+  const groupOptions = [['none', c.groupNone], ['place', c.groupPlace], ['date', c.groupDate], ['guests', c.groupGuests], ...(isHost ? [] : [['need', c.groupNeed]])];
+  const grouping = showMyPosts && view === 'cards' && groupOptions.some(([g]) => g === groupBy) ? groupBy : 'none';
+  const groups = useMemo(() => {
+    if (grouping === 'none') return null;
+    const today = new Date().toISOString().slice(0, 10);
+    const keyOf = (p) => { // [order key, label]
+      if (grouping === 'place') { const ci = citiesInLocation(p.location)[0] || ''; return ci ? [ci.toLowerCase(), ci] : ['~', c.anywhere]; }
+      if (grouping === 'guests') {
+        const n = (isHost ? p.maxGuests : p.visitors) || 1;
+        return [String(n).padStart(3, '0'), isHost ? (n === 1 ? c.upToOne : fmt(c.upTo, { n })) : (n === 1 ? c.person : fmt(c.people, { n }))];
+      }
+      if (grouping === 'need') return [String(['stay', 'guide', 'both'].indexOf(p.needType)), c.needKinds[p.needType] || p.needType];
+      const d = String((isHost ? p.commenceDate : p.planningDate) || '').slice(0, 10);
+      if (isHost && (!d || d <= today)) return ['0', c.groupNow];
+      if (!d) return ['~1', c.needFlexible];
+      if (d < today) return ['~2', c.groupPast];
+      return [d.slice(0, 7), new Date(`${d.slice(0, 7)}-01T00:00:00`).toLocaleDateString(locale, { month: 'long', year: 'numeric' })];
+    };
+    const byKey = new Map();
+    for (const p of results) {
+      const [key, label] = keyOf(p);
+      if (!byKey.has(key)) byKey.set(key, { key, label, posts: [] });
+      byKey.get(key).posts.push(p);
+    }
+    return [...byKey.values()].sort((a, b) => Number(a.key.startsWith('~')) - Number(b.key.startsWith('~')) || a.key.localeCompare(b.key));
+  }, [grouping, results, isHost, c, locale]);
+
   // Ad spots: advertisers' cards first; our own cards fill whatever is left.
   const houseCards = [
     { id: 'house-invite', icon: Gift, title: c.houseInviteTitle, text: c.houseInviteText, cta: c.houseInviteCta, onClick: () => setShowInvite(true) },
@@ -400,15 +468,19 @@ const Posts = () => {
 
           <main className="pb-main">
             {askingGuest ? (
-              <NeedCard c={c} cities={allCities} onSubmit={saveNeed} />
+              <NeedCard c={c} cities={allCities} counts={postsPerCity} mine={myPlaces} onSubmit={saveNeed} />
             ) : <>
             {activeNeed && editingNeed && (isHost
               ? <HostNeedCard c={c} initial={activeNeed} hostingCities={hostingCities} onSubmit={saveNeed} onCancel={() => setEditingNeed(false)} />
-              : <NeedCard c={c} initial={activeNeed} cities={allCities} onSubmit={saveNeed} onCancel={() => setEditingNeed(false)} />)}
+              : <NeedCard c={c} initial={editingNeed === 'new' ? { what: activeNeed.what, people: activeNeed.people, nights: activeNeed.nights } : activeNeed}
+                  cities={allCities} counts={postsPerCity} mine={myPlaces} onSubmit={saveNeed} onCancel={() => setEditingNeed(false)} />)}
 
             {/* ═════ Toolbar: the search in one line, then price (guests), sort and view ═════ */}
             <div className="pb-toolbar">
-              {activeNeed && !editingNeed && <NeedSummary c={c} need={activeNeed} isHost={isHost} locale={locale} onEdit={() => setEditingNeed(true)} />}
+              {activeNeed && !editingNeed && (
+                <NeedSummary c={c} need={activeNeed} isHost={isHost} locale={locale} onEdit={() => setEditingNeed(true)}
+                  pinned={!!currentSearch?.pinned} onPin={currentSearch ? () => togglePin(currentSearch) : undefined} />
+              )}
               <div className="pb-toolbar-row">
                 {!viewingTrips && !showMyPosts && (
                   <div className="pb-quick" role="group" aria-label={c.anyPrice}>
@@ -418,13 +490,23 @@ const Posts = () => {
                   </div>
                 )}
                 <div className="pb-toolbar-end">
-                  <SortMenu value={effectiveSort} options={sortOptions} onChange={setSort} />
-                  <div className="pb-view" role="group" aria-label="View">
+                  {showMyPosts && view === 'cards' && results.length > 1 && (
+                    <SortMenu value={grouping} options={groupOptions} onChange={setGroupBy} label={c.groupLabel} />
+                  )}
+                  <SortMenu value={effectiveSort} options={sortOptions} onChange={setSort} label={c.sortLabel} />
+                  <div className="pb-ctl">
+                  <span className="pb-ctl-cap" id="pb-view-cap">{c.viewLabel}</span>
+                  <div className="pb-view" role="group" aria-labelledby="pb-view-cap">
                     <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')} title={c.cards} aria-label={c.cards}><LayoutGrid size={16} /></button>
                     <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')} title={c.map} aria-label={c.map}><MapIcon size={16} /></button>
                   </div>
+                  </div>
                 </div>
               </div>
+              {!isHost && !showMyPosts && !editingNeed && (shownSearches.length > 1 || currentSearch?.pinned) && (
+                <RecentSearches c={c} items={shownSearches} isCurrent={(h) => !!currentSearch && sameSearch(h, currentSearch)} locale={locale}
+                  onOpen={openSearch} onPin={togglePin} onRemove={removeSearch} onNew={() => setEditingNeed('new')} />
+              )}
             </div>
 
             {/* A guide request, or few/no hosts: offer to post the search as a trip, above the results */}
@@ -461,7 +543,31 @@ const Posts = () => {
                   {e.action}
                 </motion.div>
               );
-            })() : (
+            })() : groups ? (
+              <div className="pb-groups">
+                {groups.map((g) => {
+                  const id = `${grouping}:${g.key}`;
+                  const open = !folded[id];
+                  return (
+                    <section key={id} className="pb-group">
+                      <h2 className="pb-group-title">
+                        <button type="button" aria-expanded={open} title={fmt(c.groupCollapse, { group: g.label })} onClick={() => setFolded((x) => ({ ...x, [id]: open }))}>
+                          <ChevronDown size={18} aria-hidden="true" /><span>{g.label}</span><span className="pb-group-count">{g.posts.length}</span>
+                        </button>
+                      </h2>
+                      {open && (
+                        <div className={`pb-grid${viewingTrips ? ' pb-grid--tickets' : ''}`}>
+                          {g.posts.map((post, i) => (
+                            <PostCard key={post.id} index={i} post={post} c={c} locale={locale} focusCities={needCities} isOwn={user && post.userId === user.userId} contact={contacts[post.userId]}
+                              onOpen={openDetail} onContact={contactAbout} onChatWith={(cid, name, p) => openChat(cid, name, aboutPost(p))} contacts={contacts} onProfile={openProfile} onEdit={openEdit} onDelete={setDeletingPost} />
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
               <div className={`pb-grid${viewingTrips ? ' pb-grid--tickets' : ''}`}>
                 {results.map((post, i) => {
                   // Below 1100px (no right column): an ad after every 6 posts, or after the last one when there are fewer.

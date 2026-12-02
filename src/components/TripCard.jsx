@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { MessageCircle, Check, Star, MapPin, CalendarDays, Images } from 'lucide-react';
 import api from '../utils/api';
 import { ask, toast } from '../utils/feedback';
@@ -38,6 +38,7 @@ export default function TripCard({ trip, meId, onChanged, compact = false }) {
   const upcoming = stay.status === 'Confirmed' && !stay.ended;
   const picture = other.coverUrl || other.photoUrl;
   const profile = `/profile/${encodeURIComponent(other.name)}`;
+  const { pathname } = useLocation(); // so the review page can say "Back to My trips" and which stay it's about
   const chat = `/chats?with=${encodeURIComponent(other.id)}&name=${encodeURIComponent(other.name)}`;
   const word = stayWord(stay);
 
@@ -85,7 +86,7 @@ export default function TripCard({ trip, meId, onChanged, compact = false }) {
               <button type="button" className="rg-btn rg-btn-ghost rg-btn-sm" onClick={() => act('decline')} disabled={busy}>Decline</button>
             </>
           )}
-          {stay.ended && !reviewed && <Link className="rg-btn rg-btn-primary rg-btn-sm" to={profile}><Star size={14} /> Write a review</Link>}
+          {stay.ended && !reviewed && <Link className="rg-btn rg-btn-primary rg-btn-sm" to={`${profile}?review`} state={{ from: pathname, stayStart: stay.startDate }}><Star size={14} /> Write a review</Link>}
           <Link className="rg-btn rg-btn-ghost rg-btn-sm" to={chat}><MessageCircle size={14} /> Message</Link>
           {stay.status === 'Pending' && !askingMe && <button type="button" className="rg-link-btn" onClick={() => act('cancel')} disabled={busy}>Cancel request</button>}
           {upcoming && daysUntil(stay) > 0 && !compact && <button type="button" className="rg-link-btn" onClick={() => act('cancel')} disabled={busy}>Cancel</button>}

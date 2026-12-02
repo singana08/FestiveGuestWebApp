@@ -4,7 +4,7 @@ import api from '../../utils/api';
 import GlassDialog from './GlassDialog';
 import SafetyActions from '../SafetyActions';
 import Gallery from '../Gallery';
-import ReviewsSection, { Stars } from '../ReviewsSection';
+import ReviewsSection, { ReviewStudio, Stars } from '../ReviewsSection';
 import ShareStay from '../ShareStay';
 import SaveButton from '../SaveButton';
 import MemberPosts from '../MemberPosts';
@@ -50,7 +50,7 @@ const ProfileModal = ({ open, userId, userName, onClose, onBlockChange }) => {
       title={name}
       subtitle={profile ? `${isHost ? '🏡 Local host' : '🧳 Traveller'}${joined ? ` · Joined ${joined}` : ''}` : undefined}
     >
-      {loading ? (
+      {loading && !profile ? (
         <div className="pb-profile-loading"><span className="rg-spinner pb-spinner-light" /> Loading profile…</div>
       ) : loadFailed ? (
         <LoadError what="this profile" onRetry={fetchProfile} />
@@ -107,6 +107,7 @@ const ProfileModal = ({ open, userId, userName, onClose, onBlockChange }) => {
           </section>
 
           <section className="pb-profile-section">
+            <ReviewStudio userId={profile.userId} name={profile.name} meId={me?.userId} reviewingHost={isHost} onChanged={fetchProfile} />
             <ReviewsSection userId={profile.userId} name={profile.name} reviews={profile.reviews || []} meId={me?.userId} onChanged={fetchProfile} />
           </section>
 

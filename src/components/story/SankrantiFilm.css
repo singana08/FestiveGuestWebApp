@@ -1,0 +1,67 @@
+/* The Sankranti film player (SankrantiVideo.jsx): the frame, its title, captions and controls. Overlay text is sized
+   in cqw, so it scales with the film. */
+.fs-wrap { position: relative; container-type: inline-size; }
+.fs-film {
+  position: relative; width: 100%; aspect-ratio: 1000 / 562;
+  container-type: inline-size; overflow: hidden; isolation: isolate;
+  border-radius: clamp(12px, 1.8cqw, 22px);
+  background: radial-gradient(ellipse at 50% 40%, #2a1842 0%, #170d27 58%, #0e0717 100%);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(233, 194, 123, 0.22);
+}
+/* vignette and film grain: drawn once, never animated */
+.fs-film::before, .fs-film::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.fs-film::before { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(6, 3, 12, 0.6) 100%); }
+.fs-film::after {
+  opacity: 0.14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.fs-layer { position: absolute; inset: 0; }
+/* the title, set like a film's titles */
+.fs-title {
+  position: absolute; top: 5%; left: 3.6%; z-index: 4;
+  display: flex; align-items: center; gap: 0.9em;
+  font: 600 clamp(9px, 1.2cqw, 13px)/1 'Inter', 'Noto Sans Telugu', sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: #e7c07a;
+}
+.fs-title::after { content: ''; width: 4.5em; height: 1px; background: linear-gradient(90deg, rgba(231, 192, 122, 0.7), rgba(231, 192, 122, 0)); }
+:lang(te) .fs-title, :lang(te) .fs-index { letter-spacing: 0.04em; }
+
+/* the cinematic video version (SankrantiVideo.jsx) */
+.fs-video-el { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #170d27; }
+.fs-veil { background: radial-gradient(ellipse at 50% 45%, rgba(14, 8, 24, 0.5), rgba(10, 5, 18, 0.86)); pointer-events: none; }
+.fs-loading {
+  position: absolute; top: 4.6%; right: 3.6%; z-index: 4; display: inline-flex; align-items: center; gap: 0.5em;
+  font: 500 clamp(9px, 1.15cqw, 12px)/1 'Inter', 'Noto Sans Telugu', sans-serif; color: rgba(246, 239, 226, 0.75);
+}
+.fs-loading::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #e7c07a; animation: fs-pulse 1.2s ease-in-out infinite; }
+@keyframes fs-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .fs-loading::before { animation: none; } }
+
+/* the emblem inside the film */
+.fs-film .fg-emblem svg { width: 38%; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6)); }
+.fs-film .fg-light { width: 0.7cqw; height: 0.7cqw; margin: -0.35cqw; }
+
+/* caption bar: over the film's foot on wide screens; on phones, under it (so the picture stays clear) */
+.fs-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; align-items: flex-end; gap: 1rem; padding: 0 1.1em 1.05em 1.35em; min-height: 30%;
+  font-size: clamp(13px, 2.05cqw, 21px); pointer-events: none;
+  border-radius: 0 0 clamp(12px, 1.8cqw, 22px) clamp(12px, 1.8cqw, 22px);
+  background: linear-gradient(0deg, rgba(10, 5, 18, 0.88), rgba(10, 5, 18, 0));
+}
+.fs-caption { position: relative; flex: 1; min-width: 0; height: 3em; }
+.fs-caption-text { position: absolute; left: 0; right: 0; bottom: 0; display: block; font-weight: 500; letter-spacing: -0.01em; color: #f6efe2; }
+.fs-index { display: block; margin-bottom: 0.45em; font: 600 0.52em/1 'Inter', sans-serif; letter-spacing: 0.26em; color: #e7c07a; }
+.fs-index small { font-size: 1em; color: rgba(231, 192, 122, 0.5); }
+.fs-controls { display: flex; gap: 0.4rem; flex: none; pointer-events: auto; }
+.fs-controls button {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; min-width: 0; padding: 0; margin: 0; border-radius: 50%; cursor: pointer;
+  color: #e7c07a; background: rgba(10, 5, 18, 0.45); border: 1px solid rgba(233, 194, 123, 0.4);
+  transition: background 0.2s, border-color 0.2s;
+}
+.fs-controls button:hover, .fs-controls button:focus-visible { background: rgba(233, 194, 123, 0.14); border-color: rgba(233, 194, 123, 0.8); }
+
+@media (max-width: 520px) {
+  .fs-bar { position: static; min-height: 0; padding: 0.85rem 0.1rem 0; font-size: 15px; background: none; border-radius: 0; align-items: flex-start; }
+  .fs-caption { height: 3.7em; }
+  .fs-caption-text { top: 0; bottom: auto; line-height: 1.45; }
+}

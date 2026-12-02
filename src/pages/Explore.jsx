@@ -4,6 +4,7 @@ import { motion, MotionConfig } from 'framer-motion';
 import { MapPin, X, Star, Check, ShieldCheck, Users, MessageCircle, Megaphone, Home as HomeIcon, ArrowRight } from 'lucide-react';
 import api from '../utils/api';
 import DisclaimerModal from '../components/DisclaimerModal';
+import CityPicker from '../components/CityPicker';
 import { LoadError } from '../components/Feedback';
 import { useLanguage } from '../i18n/LanguageContext';
 import { homeCopy } from '../i18n/homeCopy';
@@ -41,6 +42,11 @@ export default function Explore() {
     () => [...new Set([...hosts.flatMap((h) => h.cities), ...(data?.trips || []).map((t) => t.city)])].sort((a, b) => a.localeCompare(b)),
     [hosts, data],
   );
+  const hostsPerCity = useMemo(() => {
+    const n = {};
+    for (const h of hosts) for (const ci of new Set(h.cities)) n[ci] = (n[ci] || 0) + 1;
+    return n;
+  }, [hosts]);
   const wanted = city.trim();
   const shown = wanted ? hosts.filter((h) => h.cities.some((c) => same(c, wanted)) || h.location.toLowerCase().includes(wanted.toLowerCase())) : hosts;
   const count = wanted
@@ -61,8 +67,7 @@ export default function Explore() {
 
               <form className="hm-glass ex-search" role="search" onSubmit={(ev) => ev.preventDefault()}>
                 <MapPin size={18} aria-hidden="true" />
-                <input aria-label={e.searchLabel} list="ex-cities" value={city} placeholder={e.searchPh} autoComplete="off" onChange={(ev) => setCity(ev.target.value)} />
-                <datalist id="ex-cities">{cities.map((c) => <option key={c} value={c} />)}</datalist>
+                <CityPicker value={city} onChange={setCity} cities={cities} counts={hostsPerCity} placeholder={e.searchPh} ariaLabel={e.searchLabel} />
                 {city && <button type="button" className="ex-clear" onClick={() => setCity('')} aria-label={e.clear}><X size={16} /></button>}
               </form>
 

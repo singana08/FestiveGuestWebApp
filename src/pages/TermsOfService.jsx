@@ -78,7 +78,7 @@ const TermsOfService = () => {
           <p>Some members are also checked by our team, by an identity document, a video call or meeting in person, and show an amber "Verified by FestiveGuest" shield. These checks confirm contact details and, for the shield, that a person is who they say they are. They are not background or criminal-record checks, and they do not guarantee anyone's behaviour. We may request additional verification where needed. Failure to provide required verification may result in account suspension or termination.</p>
 
           <h3>4.3 Account Termination</h3>
-          <p>You may close your account at any time by contacting us (Section 20). We reserve the right to suspend or terminate accounts that violate these Terms.</p>
+          <p>You may delete your account at any time from your Profile (Delete my account), or by contacting us (Section 20). Our <Link to="/privacy-policy" style={{ color: 'var(--primary)', textDecoration: 'none' }}>Privacy Policy</Link> explains what is deleted and what is kept. We reserve the right to suspend or terminate accounts that violate these Terms.</p>
         </section>
 
         <section>
@@ -353,7 +353,7 @@ const TermsOfService = () => {
           <h2>15. Termination</h2>
           
           <h3>15.1 Termination by Users</h3>
-          <p>You may close your account at any time by contacting us (Section 20).</p>
+          <p>You may delete your account at any time from your Profile (Delete my account), or by contacting us (Section 20).</p>
 
           <h3>15.2 Termination by Us</h3>
           <p>We may suspend or terminate your account immediately if you:</p>

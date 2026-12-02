@@ -69,17 +69,10 @@
 .tr-head h3 svg { color: #ffc163; }
 .tr-count { padding: 0 0.45rem; border-radius: 999px; font-size: 0.75rem; line-height: 1.4rem; color: rgba(255, 240, 230, 0.75); background: rgba(255, 255, 255, 0.1); }
 .tr-muted { margin: 0; font-size: 0.84rem; color: rgba(255, 240, 230, 0.6); }
-.tr-nudge, .tr-pending, .tr-notice { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0; padding: 0.6rem 0.75rem; border-radius: 12px; font-size: 0.84rem; line-height: 1.45; }
+.tr-nudge, .tr-pending { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0; padding: 0.6rem 0.75rem; border-radius: 12px; font-size: 0.84rem; line-height: 1.45; }
 .tr-nudge svg, .tr-pending svg { flex-shrink: 0; margin-top: 2px; }
 .tr-nudge { color: #ffe2b0; background: rgba(255, 193, 99, 0.1); border: 1px solid rgba(255, 193, 99, 0.3); }
 .tr-pending { color: rgba(255, 240, 230, 0.8); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
-.tr-notice { color: #6ee7b7; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(110, 231, 183, 0.25); }
-.tr-form { display: grid; gap: 0.55rem; padding: 0.8rem; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
-.tr-picker { display: flex; gap: 0.2rem; }
-.tr-picker button { padding: 0.1rem; border: 0; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.3); transition: transform 0.15s; }
-.tr-picker button:hover { transform: scale(1.12); }
-.tr-picker button.is-on { color: #ffc163; }
-.tr-picker button.is-on svg { fill: #ffc163; }
 .tr-form-actions { display: flex; justify-content: flex-end; gap: 0.4rem; }
 .tr-stars { display: inline-flex; gap: 1px; }
 .tr-stars svg { color: rgba(255, 255, 255, 0.25); }
@@ -101,6 +94,56 @@
 .tr-reply p { margin-top: 0.2rem; }
 .tr-reply-btn { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.4rem; font-size: 0.8rem; }
 .tr-reply-form { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
+
+/* ── Review studio (ReviewStudio): writing your review, at the top of a profile, inside a turning prism edge ── */
+.rv-studio { display: grid; gap: 1rem; padding: 1.6rem; border-radius: 25px; color: #faf7f5; background: linear-gradient(155deg, rgba(255, 138, 61, 0.12), rgba(17, 12, 27, 0.95) 65%); }
+.rv-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.6rem 1rem; }
+.rv-studio .rv-h { margin: 0; font: 700 1.45rem/1.2 'Fraunces', Georgia, serif; letter-spacing: -0.015em; color: #faf7f5; }
+.rv-studio .rv-sub { margin: 0.25rem 0 0; font-size: 0.86rem; line-height: 1.55; color: #a99fb8; }
+.rv-blind { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; border-radius: 999px; white-space: nowrap; font-size: 0.74rem; font-weight: 700; color: #ddb0ff; background: rgba(184, 92, 255, 0.14); border: 1px solid rgba(184, 92, 255, 0.35); }
+.rv-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.7rem 1.1rem; border-radius: 18px; background: rgba(8, 5, 14, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); }
+.rv-stars { display: flex; gap: 0.2rem; }
+.rv-stars button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.2); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s, filter 0.18s; }
+.rv-stars button.is-on { color: #ffc46b; filter: drop-shadow(0 0 10px rgba(255, 196, 107, 0.55)); }
+.rv-stars button.is-on svg { fill: currentColor; }
+.rv-stars button:hover { transform: scale(1.18) translateY(-2px); }
+.rv-mood { font-size: 0.92rem; font-weight: 700; color: #ffc46b; }
+.rv-mood.is-empty { font-weight: 600; color: #a99fb8; }
+.rv-label { margin-bottom: -0.45rem; font-size: 0.8rem; font-weight: 700; color: #a99fb8; }
+.rv-label small { font-size: inherit; font-weight: 500; opacity: 0.75; }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rv-chips button { padding: 0.45rem 0.85rem; border-radius: 999px; cursor: pointer; font: 600 0.8rem 'Plus Jakarta Sans', sans-serif; color: #a99fb8; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.13); transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s; }
+.rv-chips button:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.rv-chips button.is-on { color: #ffc46b; background: rgba(255, 196, 107, 0.16); border-color: #ffc46b; transform: translateY(-1px); }
+.rv-text { position: relative; }
+.rv-input { display: block; box-sizing: border-box; width: 100%; min-height: 120px; padding: 0.9rem 1rem 1.8rem; border-radius: 16px; resize: vertical; outline: none; font: 0.94rem/1.55 'Plus Jakarta Sans', sans-serif; color: #fff; background: rgba(7, 4, 12, 0.58); border: 1px solid rgba(255, 255, 255, 0.14); transition: border-color 0.2s, box-shadow 0.2s; }
+.rv-input::placeholder { color: rgba(255, 240, 230, 0.4); }
+.rv-input:focus { border-color: #ffc46b; box-shadow: 0 0 0 3px rgba(255, 196, 107, 0.15); }
+.rv-count { position: absolute; right: 0.9rem; bottom: 0.55rem; font-size: 0.72rem; color: #a99fb8; pointer-events: none; }
+.rv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.rv-studio .rv-foot .rv-sub { flex: 1 1 240px; margin: 0; font-size: 0.78rem; }
+.rv-foot > div { display: flex; gap: 0.5rem; margin-left: auto; }
+.rv-studio .rv-btn { flex: 0 0 auto; padding: 0.6rem 1.25rem; font-size: 0.88rem; }
+.rv-done { justify-items: center; gap: 0.55rem; padding: 2rem 1.5rem; text-align: center; }
+.rv-done .rv-sub { max-width: 420px; }
+.rv-done-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; color: #1c1009; background: linear-gradient(135deg, #ffc876, #ff843e); box-shadow: 0 10px 24px rgba(255, 132, 62, 0.36); }
+.rv-compact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 1.1rem 1.4rem; }
+.rv-studio.rv-compact .rv-h { font-size: 1.15rem; }
+.rv-compact .rv-stars:hover button, .rv-compact .rv-stars button:focus-visible { color: #ffc46b; }
+.rv-compact .rv-stars button:hover ~ button { color: rgba(255, 255, 255, 0.2); } /* hovering a star lights it and those before it */
+.rv-mine { display: grid; gap: 0.6rem; padding: 1rem 1.15rem; border-radius: 20px; background: linear-gradient(155deg, rgba(184, 92, 255, 0.1), rgba(17, 12, 27, 0.9) 65%); border: 1px solid rgba(184, 92, 255, 0.3); }
+.rv-mine-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.rv-mine-head strong { font: 700 1.05rem 'Fraunces', Georgia, serif; color: #faf7f5; }
+.rv-mine-head .rg-link-btn { margin-left: auto; }
+.rv-mine .rv-mine-text { margin: 0; font-size: 0.9rem; line-height: 1.55; color: rgba(255, 240, 230, 0.85); overflow-wrap: anywhere; }
+.rv-prism + .tr, .rv-mine + .tr, .rv-reason + .tr { margin-top: 0.9rem; } /* in the profile pop-up, above the list */
+@media (max-width: 600px) {
+  .rv-studio { padding: 1.15rem; }
+  .rv-studio .rv-h { font-size: 1.25rem; }
+  .rv-stars button { width: 44px; height: 44px; }
+  .rv-foot > div { width: 100%; }
+  .rv-studio .rv-btn { flex: 1; justify-content: center; }
+}
 
 @media (max-width: 520px) {
   .tg-grid { grid-auto-rows: 64px; }
@@ -205,28 +248,119 @@
 .tp-head h1 { display: flex; align-items: center; gap: 0.5rem; margin: 0; font: 800 1.35rem 'Plus Jakarta Sans', sans-serif; color: #fff7f0; }
 .tp-head h1 svg { color: #ffc163; }
 .tp-head p { margin: 0.2rem 0 0; font-size: 0.867rem; color: rgba(255, 240, 230, 0.7); }
-/* A stay's life as three columns (requests, coming up, done), side by side; stacked on phones, requests first */
-.tp-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem; align-items: start; }
-.tp-col { display: grid; gap: 0.6rem; align-content: start; min-width: 0; padding: 0.85rem; border-radius: 20px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.07); }
-.tp-col-head { display: flex; align-items: center; gap: 0.5rem; }
-.tp-col-head h2 { display: flex; align-items: center; gap: 0.45rem; margin: 0; font: 700 1.05rem 'Plus Jakarta Sans', sans-serif; color: #fff7f0; }
-.tp-col-head h2 svg { color: #ffc163; }
-.tp-col-n { min-width: 1.4rem; padding: 0 0.4rem; border-radius: 999px; text-align: center; font-size: 0.8rem; font-weight: 700; line-height: 1.4rem; color: rgba(255, 240, 230, 0.75); background: rgba(255, 255, 255, 0.08); }
+/* ── My trips (Trips.jsx), "Glass Folder": folder tabs on the glass panel they open, and beside it the one thing to do
+   now and the journey so far. Headings in Fraunces (loaded by the page). A tab's count turns amber and pulses when
+   something there needs you, so nothing waits unseen behind a tab. ── */
+.tp { --tp-serif: 'Fraunces', Georgia, serif; --tp-amber: #ffc46b; --tp-orange: #ff8a3d; --tp-stage: rgba(26, 18, 40, 0.94); }
+.tp-head h1 { font-family: var(--tp-serif); font-weight: 700; font-size: clamp(1.7rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; }
+.tp-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr); gap: 1.6rem; align-items: start; }
+.tp-main { min-width: 0; }
+
+/* folder tabs: the open one rises a little and runs into the panel below it */
+.tp-ftabs { position: relative; z-index: 2; display: flex; gap: 0.4rem; padding-left: 1rem; margin-bottom: -1px; }
+.tp-ftab {
+  position: relative; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.3rem 0.8rem; cursor: pointer; white-space: nowrap;
+  border-radius: 18px 18px 0 0; border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 0; background: rgba(255, 255, 255, 0.035);
+  font: 600 0.92rem 'Plus Jakarta Sans', sans-serif; color: rgba(255, 240, 230, 0.66); transition: color 0.2s, background 0.2s;
+}
+.tp-ftab:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.tp-ftab > svg, .tp-ftab > span:not(.tp-ftab-bg) { position: relative; z-index: 1; }
+.tp-ftab.is-on { color: #fff; font-weight: 700; border-color: transparent; background: none; }
+/* the open tab's face, gliding from tab to tab; its foot covers the panel's top edge, so tab and panel are one */
+.tp-ftab-bg {
+  position: absolute; inset: -1px -1px -2px; z-index: 0; border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(255, 138, 61, 0.2), var(--tp-stage) 85%);
+  border: 1px solid rgba(255, 196, 107, 0.42); border-bottom: 0; box-shadow: inset 0 2px 0 var(--tp-amber);
+}
+.tp-tab-n { position: relative; min-width: 1.4rem; padding: 0 0.45rem; border-radius: 999px; text-align: center; font-size: 0.74rem; font-weight: 800; line-height: 1.4rem; color: rgba(255, 240, 230, 0.8); background: rgba(255, 255, 255, 0.1); }
+.tp-ftab.is-on .tp-tab-n { color: #1a0f0a; background: linear-gradient(135deg, var(--tp-orange), var(--tp-amber)); }
+.tp-tab-n.is-need { color: #1b0f2d; background: var(--tp-amber); box-shadow: 0 0 0 2px rgba(27, 15, 45, 0.35); }
+.tp-tab-n.is-need::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid var(--tp-amber); animation: tp-need 1.8s ease-out infinite; }
+@keyframes tp-need { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+.tp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the panel: one glass sheet with a warm edge; the content tilts in (perspective here) */
+.tp-stage {
+  position: relative; z-index: 1; padding: 1.5rem; border-radius: 24px; perspective: 1100px;
+  border: 1px solid rgba(255, 196, 107, 0.28); background: linear-gradient(160deg, var(--tp-stage), rgba(14, 10, 22, 0.9));
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+}
+.tp-panel { display: grid; gap: 0.9rem; min-width: 0; transform-origin: 50% 0; }
+.tp-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.6rem; }
+.tp .tp-hint { margin: 0; font: 600 1rem 'Plus Jakarta Sans', sans-serif; color: rgba(255, 255, 255, 0.88); }
 /* what needs you: an answer, a review */
-.tp-col-need { margin-left: auto; padding: 0 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; line-height: 1.45rem; color: #1b0f2d; background: #ffc163; }
-.tp-col-hint { margin: -0.35rem 0 0.15rem; font-size: 0.82rem; color: rgba(255, 240, 230, 0.55); }
-.tp-col .tp-empty { padding: 1rem; font-size: 0.88rem; line-height: 1.5; }
+.tp-col-need { flex: none; white-space: nowrap; padding: 0.15rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; line-height: 1.45rem; color: #1f1209; background: linear-gradient(135deg, #ffd27d, #ff9f4a); }
+.tp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+.tp-item { min-width: 0; }
+.tp-stage .tp-empty { justify-items: center; padding: 2.5rem 1.5rem; text-align: center; border-style: solid; border-color: rgba(255, 255, 255, 0.1); }
+.tp-stage .tp-empty p { max-width: 26rem; }
+.tp-empty-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--tp-amber); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* the stay tickets, roomier here: a wide date stub, the date and the title in the serif */
+.tp-stage .tc--ticket { --stub: 104px; border-radius: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 55%, rgba(15, 10, 24, 0.6)); border-color: rgba(255, 255, 255, 0.13); }
+.tp-stage .tc--ticket:hover { border-color: rgba(255, 179, 92, 0.45); }
+.tp-stage .pb-tk-day { font-family: var(--tp-serif); font-weight: 700; font-size: 2.3rem; }
+.tp-stage .tc--ticket .tc-body { gap: 0.55rem; padding: 1.1rem 1.2rem 1.15rem 1.1rem; }
+.tp-stage .tc--ticket .tc-pic { top: 1.1rem; left: calc(var(--stub) + 1.1rem); width: 48px; height: 48px; border-radius: 15px; }
+.tp-stage .tc--ticket .tc-top { min-height: 48px; padding-left: calc(48px + 0.8rem); }
+.tp-stage .tc-top h3 { font: 700 1.15rem/1.25 var(--tp-serif); letter-spacing: -0.01em; }
+.tp-stage .tc-note { padding: 0.6rem 0.8rem; border-radius: 12px; font-size: 0.88rem; background: rgba(8, 5, 14, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* beside the panel: the one thing to do now, inside a slowly turning edge, and the journey so far */
+.tp-side { display: grid; gap: 1.25rem; min-width: 0; }
+@property --tp-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.tp-prism, .rv-prism { padding: 1.5px; border-radius: 25px; background: conic-gradient(from var(--tp-angle), rgba(255, 255, 255, 0.12), rgba(255, 138, 61, 0.75), rgba(184, 92, 255, 0.75), rgba(255, 196, 107, 0.7), rgba(255, 255, 255, 0.12)); animation: tp-spin 8s linear infinite; }
+@keyframes tp-spin { to { --tp-angle: 360deg; } }
+.tp-action { display: grid; gap: 0.5rem; padding: 1.5rem; border-radius: 24px; background: linear-gradient(155deg, rgba(255, 138, 61, 0.16), rgba(16, 11, 24, 0.94) 70%); }
+.tp-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tp-amber); }
+.tp-action h2, .tp-journey h2 { margin: 0; font: 700 1.35rem/1.2 var(--tp-serif); letter-spacing: -0.01em; color: #faf7f5; }
+.tp-action p { margin: 0; font-size: 0.88rem; line-height: 1.55; color: rgba(255, 240, 230, 0.66); }
+.tp-stars { display: flex; gap: 0.3rem; margin: 0.4rem 0 0.5rem; }
+.tp-stars button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.24); transition: transform 0.15s, color 0.15s; }
+.tp-stars button.is-on, .tp-stars button:hover { color: var(--tp-amber); }
+.tp-stars button.is-on svg { fill: currentColor; }
+.tp-stars button:hover { transform: scale(1.12); }
+.tp-stars:hover button { color: var(--tp-amber); }
+.tp-stars button:hover ~ button { color: rgba(255, 255, 255, 0.24); } /* hovering a star lights it and those before it */
+.tp-action-btn { width: 100%; justify-content: center; min-height: 48px; font-size: 0.95rem; }
+.tp-journey { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 24px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 55%, rgba(15, 10, 24, 0.68)); border: 1px solid rgba(255, 255, 255, 0.13); }
+.tp-journey-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.tp-journey h2 { font-size: 1.2rem; }
+.tp-verified { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; font-weight: 700; color: #34e89e; }
+.tp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.tp-stat { display: grid; gap: 0.15rem; padding: 0.9rem 0.4rem; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); }
+.tp-stat strong { font: 700 1.6rem/1.1 var(--tp-serif); color: var(--tp-amber); }
+.tp-stat span { font-size: 0.74rem; font-weight: 600; color: rgba(255, 240, 230, 0.62); }
+
+@media (max-width: 1100px) {
+  /* one column: the thing to do first, then the tabs, then the journey */
+  .tp-layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .tp-side { display: contents; }
+  .tp-prism { order: -1; }
+  .tp-journey { order: 1; }
+}
+@media (max-width: 600px) {
+  .tp-ftabs { gap: 0.25rem; padding-left: 0.4rem; }
+  .tp-ftab { flex: 1 1 0; justify-content: center; gap: 0.3rem; padding: 0.6rem 0.35rem 0.65rem; font-size: 0.8rem; }
+  .tp-ftab > svg { display: none; } /* three labels and counts need the room */
+  .tp-tab-n { min-width: 1.2rem; padding: 0 0.3rem; line-height: 1.2rem; font-size: 0.7rem; }
+  .tp-stage { padding: 0.9rem; border-radius: 20px; }
+  .tp-stage .tc--ticket { --stub: 76px; }
+  .tp-stage .pb-tk-day { font-size: 1.9rem; }
+}
+.rv-prism { border-radius: 26px; box-shadow: 0 24px 65px -20px rgba(255, 138, 61, 0.3); }
+@media (prefers-reduced-motion: reduce) { .tp-prism, .rv-prism { animation: none; } .rv-stars button, .rv-chips button { transition: none; } }
 /* Tickets and saved hosts: lift a little on hover; lists fade up one after another */
 .tc--ticket, .sv-card { transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s; }
 .tc--ticket:hover, .sv-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.85); }
-.tp-col > .tc, .sv-grid > * { animation: tp-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.tp-col:nth-child(2) > .tc, .sv-grid > :nth-child(2) { animation-delay: 60ms; }
-.tp-col:nth-child(3) > .tc, .sv-grid > :nth-child(3) { animation-delay: 120ms; }
+.sv-grid > * { animation: tp-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sv-grid > :nth-child(2) { animation-delay: 60ms; }
+.sv-grid > :nth-child(3) { animation-delay: 120ms; }
 .sv-grid > :nth-child(n+4) { animation-delay: 150ms; }
 @keyframes tp-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
   .tc--ticket, .sv-card, .tc--ticket:hover, .sv-card:hover { transition: none; transform: none; }
-  .tp-col > .tc, .sv-grid > * { animation: none; }
+  .sv-grid > *, .tp-tab-n.is-need::after { animation: none; }
 }
 
 /* Loading placeholders (the shimmer is .pb-sk from PostsBoard.css) */
@@ -270,11 +404,6 @@
 @media (max-width: 520px) {
   .tc-pic { width: 76px; height: 76px; }
   .tc--ticket { --stub: 62px; }
-  .tp-col { padding: 0.7rem; }
-  /* an empty column is just its heading and one line, so the ones with stays come into view */
-  .tp-col:has(> .tp-empty) { gap: 0.3rem; padding-block: 0.6rem; }
-  .tp-col:has(> .tp-empty) .tp-col-hint { display: none; }
-  .tp-col > .tp-empty { padding: 0; border: 0; background: none; font-size: 0.84rem; }
   .tc--ticket .tc-top h3 { font-size: 0.95rem; }
   .tc--ticket .tc-meta { gap: 0.2rem 0.7rem; font-size: 0.78rem; }
   .tp-head h1 { font-size: 1.25rem; }

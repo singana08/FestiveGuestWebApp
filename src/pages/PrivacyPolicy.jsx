@@ -123,9 +123,11 @@ const PrivacyPolicy = () => {
 
         <section>
           <h2>6. Data Retention</h2>
-          <p>We retain your personal information for as long as necessary to provide our services and comply with legal obligations. Specific retention periods:</p>
+          <p>We keep your personal information while you have an account, and for as long as the law requires.</p>
           <ul>
-            <li>Account information: Until account deletion plus 7 years for legal compliance</li>
+            <li><strong>When you delete your account</strong> (Profile → Delete my account), your profile, photos, posts, saved hosts and blocks are deleted straight away, and your name, email and phone number are removed. Open requests and upcoming stays are cancelled and the other person is told.</li>
+            <li><strong>What stays:</strong> messages and reviews you wrote stay with the people you sent them to, shown as “Deleted member”, and past stays stay on the other person’s record the same way. Reports made by or about you are kept by our safety team.</li>
+            <li>A record that an account existed, with no name, email or phone, is kept so old conversations still make sense. You can join again later with the same email or phone.</li>
             <li>Communication records: 3 years from last communication</li>
           </ul>
         </section>
@@ -136,7 +138,7 @@ const PrivacyPolicy = () => {
           <ul>
             <li><strong>Access:</strong> Request copies of your personal information</li>
             <li><strong>Rectification:</strong> Request correction of inaccurate information</li>
-            <li><strong>Erasure:</strong> Request deletion of your personal information (your account and its data)</li>
+            <li><strong>Erasure:</strong> Delete your account yourself from your Profile (Delete my account), or ask us to (see Section 6 for what is kept)</li>
             <li><strong>Portability:</strong> Request transfer of your data to another service</li>
             <li><strong>Restriction:</strong> Request limitation of processing</li>
             <li><strong>Objection:</strong> Object to processing for marketing purposes</li>

@@ -1,19 +1,20 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { ArrowLeft, Star, CalendarDays, MapPin, MessageCircle, UserX, ShieldCheck, Clock, Images, CalendarCheck, FileText } from 'lucide-react';
+import { ArrowLeft, Star, CalendarDays, MapPin, MessageCircle, UserX, ShieldCheck, Clock, Images, CalendarCheck, FileText, PenLine, Lock } from 'lucide-react';
 import api from '../utils/api';
 import ImageWithSas from '../components/ImageWithSas';
 import ChatWidget from '../components/ChatWidget';
 import SafetyActions from '../components/SafetyActions';
 import Gallery from '../components/Gallery';
-import ReviewsSection from '../components/ReviewsSection';
+import ReviewsSection, { ReviewStudio } from '../components/ReviewsSection';
 import ShareStay from '../components/ShareStay';
 import SaveButton from '../components/SaveButton';
 import MemberPosts from '../components/MemberPosts';
 import useIsBlocked from '../hooks/useIsBlocked';
 import { VerifiedChip, TrustChip } from '../components/VerifiedBadge';
 import useSEO from '../hooks/useSEO';
+import useSerifFont from '../hooks/useSerifFont';
 import { LoadError } from '../components/Feedback';
 import '../styles/Register.css';
 import '../styles/PostsBoard.css';
@@ -31,13 +32,16 @@ const monthYear = (d) => new Date(d).toLocaleDateString('en-IN', { month: 'long'
 function PublicProfile() {
   const { userName } = useParams();
   const navigate = useNavigate();
+  const { search, state } = useLocation(); // state, from a trip: { from, stayStart }
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [blocked, setBlocked] = useIsBlocked(profile?.userId);
+  const [myReview, setMyReview] = useState(null); // yours of them (from ReviewStudio): a sealed one is explained by the rating
   const me = (() => { try { return JSON.parse(localStorage.getItem('user')); } catch { return null; } })();
 
+  useSerifFont();
   useSEO({
     title: `${userName}'s Profile`,
     description: profile?.bio || `View ${userName}'s trusted host profile on FestiveGuest, India's local hosting community.`,
@@ -60,7 +64,7 @@ function PublicProfile() {
         navigate(`/login?redirect=${encodeURIComponent(`/profile/${userName}`)}`);
         return;
       }
-      if (error.response?.status !== 404) setLoadFailed(true);
+      if (error.response?.status === 404) setProfile(null); else setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -71,14 +75,15 @@ function PublicProfile() {
 
   const shell = (children) => (
     <MotionConfig reducedMotion="user">
-      <div className="pf">
+      <div className="pf pf--public">
         <div className="rg-aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
         <div className="pf-shell">{children}</div>
       </div>
     </MotionConfig>
   );
 
-  if (loading) return shell(<div className="pf-state"><span className="rg-spinner pb-spinner-light" /> Loading profile…</div>);
+  // only the first load blanks the page: a refresh after posting a review keeps it (and the studio's "Review saved")
+  if (loading && !profile) return shell(<div className="pf-state"><span className="rg-spinner pb-spinner-light" /> Loading profile…</div>);
 
   if (loadFailed) return shell(<LoadError what="this profile" onRetry={fetchPublicProfile} />);
 
@@ -100,10 +105,21 @@ function PublicProfile() {
   const byStar = [5, 4, 3, 2, 1].map((n) => ({ n, count: reviews.filter((r) => Math.round(r.rating) === n).length }));
   const areas = (profile.hostingAreas || []).filter((a) => a.state && a.cities?.length > 0);
   const firstName = (profile.name || '').split(' ')[0];
+  // sealed reviews don't count yet; yours opens when they review you, or 14 days after it was first written (edits don't reset it)
+  const sealedUntil = myReview && !myReview.visible && !myReview.legacy && myReview.createdAt
+    && new Date(new Date(myReview.createdAt).getTime() + 14 * 864e5).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  // Here to review a stay (from My trips): say which one, beside the way back
+  const stayDay = state?.stayStart && new Date(state.stayStart).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const city = (profile.location || '').split(',')[0].trim();
+  const reviewing = new URLSearchParams(search).has('review') && stayDay && !isMe
+    && (isHost ? `Reviewing your ${stayDay} stay${city ? ` in ${city}` : ''}` : `Reviewing ${firstName}’s ${stayDay} stay with you`);
 
   return shell(
     <>
-      <button type="button" className="pf-back" onClick={goBack}><ArrowLeft size={15} /> Back</button>
+      <div className="pf-top">
+        <button type="button" className="pf-back" onClick={goBack}><ArrowLeft size={15} /> {state?.from === '/trips' ? 'Back to My trips' : 'Back'}</button>
+        {reviewing && <span className="pf-context"><PenLine size={13} aria-hidden="true" /> {reviewing}</span>}
+      </div>
 
       <motion.section className="pf-hero" {...rise()}>
         <div className="pf-cover" aria-hidden="true"><span className="pf-cover-lights" /></div>
@@ -142,6 +158,8 @@ function PublicProfile() {
 
       <div className="pf-grid">
         <div className="pf-col">
+          <ReviewStudio key={profile.userId} userId={profile.userId} name={profile.name} meId={me?.userId} reviewingHost={isHost} onChanged={fetchPublicProfile} onMine={setMyReview} />
+
           {isHost && profile.gallery?.length > 0 && (
             <motion.section className="pf-card" {...rise(0.03)}>
               <header className="pf-card-head"><h2><Images size={16} /> {isMe ? 'Your place' : `${firstName}’s place`}</h2><span className="pf-count">{profile.gallery.length} photos</span></header>
@@ -178,19 +196,34 @@ function PublicProfile() {
         <div className="pf-col">
           <motion.section className="pf-card pf-rating" {...rise(0.08)}>
             <header className="pf-card-head"><h2>Rating</h2></header>
-            <div className="pf-rating-top">
-              <strong>{reviews.length ? average.toFixed(1) : '–'}</strong>
-              <div><Stars value={average} size={16} /><small>{reviews.length} review{reviews.length === 1 ? '' : 's'}</small></div>
-            </div>
-            <ul className="pf-bars">
-              {byStar.map(({ n, count }) => (
-                <li key={n}>
-                  <span>{n}★</span>
-                  <span className="pf-bar"><span style={{ width: `${reviews.length ? (count / reviews.length) * 100 : 0}%` }} /></span>
-                  <span>{count}</span>
-                </li>
-              ))}
-            </ul>
+            {reviews.length > 0 ? (
+              <>
+                <div className="pf-rating-top">
+                  <strong>{average.toFixed(1)}</strong>
+                  <div><Stars value={average} size={16} /><small>{reviews.length} review{reviews.length === 1 ? '' : 's'}</small></div>
+                </div>
+                <ul className="pf-bars">
+                  {byStar.map(({ n, count }) => (
+                    <li key={n}>
+                      <span>{n}★</span>
+                      <span className="pf-bar"><motion.span initial={{ width: 0 }} animate={{ width: `${(count / reviews.length) * 100}%` }} transition={{ duration: 0.6, ease: EASE, delay: 0.25 }} /></span>
+                      <span>{count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <div className="pf-rating-empty">
+                <span className="pf-rating-empty-icon"><Star size={20} aria-hidden="true" /></span>
+                <div>
+                  <strong>No ratings yet</strong>
+                  <p>Ratings come only from stays both people confirmed. Each review stays hidden until both have reviewed, or 14 days pass, so neither sees the other’s first.</p>
+                </div>
+              </div>
+            )}
+            {sealedUntil && (
+              <p className="pf-rating-sealed"><Lock size={14} aria-hidden="true" /><span>Your {myReview.rating}★ review is sealed. It counts here once {firstName} reviews you, or on {sealedUntil} at the latest.</span></p>
+            )}
           </motion.section>
 
           <motion.section className="pf-card" {...rise(0.12)}>

@@ -8,7 +8,7 @@ import Logo from './components/Logo';
 import InviteFriendsModal from './components/InviteFriendsModal';
 import SideNav from './components/SideNav';
 import FeedbackHost, { ErrorBoundary, LoaderHost } from './components/Feedback';
-import { ask, loadingStarted, loadingDone } from './utils/feedback';
+import { ask, toast, loadingStarted, loadingDone } from './utils/feedback';
 // Not lazy: it's the landing page, so it renders straight away on a first
 // visit instead of showing a loading spinner while its chunk downloads.
 import Home from './pages/Home';
@@ -27,6 +27,8 @@ const Profile         = page(() => import('./pages/Profile'));
 const PublicProfile   = page(() => import('./pages/PublicProfile'));
 const Help            = page(() => import('./pages/Help'));
 const Explore         = page(() => import('./pages/Explore'));
+const Story           = page(() => import('./pages/Story'));
+const Sankranti       = page(() => import('./pages/Sankranti'));
 const Posts           = page(() => import('./pages/Posts'));
 const PrivacyPolicy   = page(() => import('./pages/PrivacyPolicy'));
 const ReferralRedirect = page(() => import('./pages/ReferralRedirect'));
@@ -35,6 +37,7 @@ const SafetyGuidelines = page(() => import('./pages/SafetyGuidelines'));
 const NotFound        = page(() => import('./pages/NotFound'));
 const Trips           = page(() => import('./pages/Trips'));
 const Saved           = page(() => import('./pages/Saved'));
+const Premium         = page(() => import('./pages/Premium'));
 
 // ── Static ambient background (CSS-only — no scroll-time repaint cost) ──
 const AppBackground = () => (
@@ -132,6 +135,12 @@ const AppContent = () => {
   useEffect(() => {
     document.body.setAttribute('lang', language);
   }, [language]);
+
+  // A message carried across a full reload, e.g. after deleting an account.
+  useEffect(() => {
+    const message = sessionStorage.getItem('fg-toast');
+    if (message) { sessionStorage.removeItem('fg-toast'); toast(message); }
+  }, []);
 
   // Follow logins/logouts made in other tabs.
   useEffect(() => {
@@ -312,8 +321,11 @@ const AppContent = () => {
               <Route path="/profile" element={user ? <PageTransition><Profile /></PageTransition> : <Navigate to="/login" />} />
               <Route path="/trips" element={user ? <PageTransition><Trips /></PageTransition> : <Navigate to="/login" />} />
               <Route path="/saved" element={user ? <PageTransition><Saved /></PageTransition> : <Navigate to="/login" />} />
+              <Route path="/premium" element={user ? <PageTransition><Premium /></PageTransition> : <Navigate to="/login" />} />
               <Route path="/profile/:userName" element={<PageTransition><PublicProfile /></PageTransition>} />
               <Route path="/admin" element={isAdmin ? <PageTransition><Admin /></PageTransition> : <Navigate to="/login" />} />
+              <Route path="/sankranti" element={<PageTransition><Sankranti user={user} /></PageTransition>} />
+              <Route path="/story" element={<PageTransition><Story user={user} /></PageTransition>} />
               <Route path="/explore" element={user ? <Navigate to="/posts" replace /> : <PageTransition><Explore /></PageTransition>} />
               <Route path="/help" element={<PageTransition><Help /></PageTransition>} />
               <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
@@ -321,7 +333,8 @@ const AppContent = () => {
               <Route path="/safety-guidelines" element={<PageTransition><SafetyGuidelines /></PageTransition>} />
               {/* Old addresses people may have bookmarked */}
               {['/browse', '/guest-dashboard', '/host-dashboard'].map((p) => <Route key={p} path={p} element={<Navigate to="/posts" replace />} />)}
-              {['/subscription', '/referrals'].map((p) => <Route key={p} path={p} element={<Navigate to="/profile" replace />} />)}
+              <Route path="/subscription" element={<Navigate to="/premium" replace />} />
+              <Route path="/referrals" element={<Navigate to="/profile" replace />} />
               <Route path="/chat/:recipientId" element={<Navigate to="/chats" replace />} />
               <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>

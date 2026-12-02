@@ -324,6 +324,10 @@ html:has(.app-container.theme-dark) { background: #120a1f; }
   .app-container.theme-dark .content:not(:has(.pb)) { zoom: 1.2; --z: 0.9; }
   /* zoom scales the page's own margin too: keep it flush with the (unscaled) sidebar */
   .app-container.theme-dark.has-shell .content:not(:has(.pb)) { margin-left: calc(var(--side) / 1.2); }
+  /* Visitors' top bar is a site header, so it's drawn at full size on every page, as on /sankranti (the members'
+     sidebar frame stays at 75%): it undoes the page's zoom, and pages measure the room under it in their own scale. */
+  .app-container.theme-dark:not(.has-shell) .navbar--glass { zoom: calc(1 / var(--z, 1)); }
+  .app-container.theme-dark:not(.has-shell) .content { --nav-height: calc(58px / var(--z, 1)); }
 }
 .app-container.theme-dark {
   --nav-height: 58px;
@@ -413,7 +417,7 @@ html:has(.app-container.theme-dark) { background: #120a1f; }
 .navbar--glass .nav-logo-img { height: 34px; }
 /* Desktop: compact links so the header reads as chrome, not content. */
 @media (min-width: 1101px) {
-  .navbar--glass .nav-item { font-size: 0.84rem; padding: 0.36rem 0.75rem; }
+  .navbar--glass .nav-item { font-size: 13.44px; padding: 0.36rem 0.75rem; } /* px: the bar is always at 100% */
   .navbar--glass .nav-item.nav-cta { padding: 0.4rem 1rem; }
   .navbar--glass .nav-avatar-btn { padding: 0.2rem 0.5rem 0.2rem 0.25rem; }
 }

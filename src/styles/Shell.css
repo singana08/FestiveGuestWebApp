@@ -83,6 +83,9 @@
 .sn-foot .sn-item { padding-top: 0.55rem; padding-bottom: 0.55rem; font-size: 0.95rem; }
 .sn-me { position: relative; display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.6rem; border-radius: 14px; text-decoration: none; color: #fff7f0; }
 .sn-me:hover { background: rgba(255, 255, 255, 0.06); }
+.sn-premium > svg { color: #ffc163; } /* the crown keeps its gold */
+.sn-me.active { background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.sn-me.active::before { content: ''; position: absolute; left: -0.7rem; top: 20%; bottom: 20%; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(180deg, #ff8a4c, #8b6cff); }
 .sn-me .sn-label { display: grid; }
 .sn-me strong { overflow: hidden; text-overflow: ellipsis; font-size: 0.95rem; }
 .sn-me small { font-size: 0.8rem; color: rgba(255, 240, 230, 0.55); }
@@ -107,7 +110,8 @@
   .has-shell .pb-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .has-shell .pb-chat-window, .has-shell .chat-widget { bottom: calc(70px + env(safe-area-inset-bottom)); }
   .sn { display: none; }
-  .has-shell .content { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  /* room for the tab bar; .content.full-width in App.css (same weight, loaded later) used to zero it, hiding each page's last row */
+  .has-shell .content.full-width, .has-shell .content { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 
   .sn-phone-top {
     position: sticky; top: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between;

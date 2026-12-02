@@ -1,0 +1,35 @@
+/* The city picker (components/CityPicker.jsx): a panel of chips under a city box, grouped and scrolling vertically. */
+.cp { position: relative; }
+.cp-panel {
+  position: absolute; z-index: 40; top: calc(100% + 6px); left: 0;
+  width: max(100%, min(30rem, calc(100vw - 2rem)));
+  max-height: min(22rem, 62vh); overflow-y: auto; overscroll-behavior: contain;
+  padding: 0.8rem; border-radius: 18px; text-align: left;
+  background: #1e1230; border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  animation: cp-in 0.16s ease-out;
+}
+@keyframes cp-in { from { opacity: 0; transform: translateY(-4px); } }
+.cp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cp-row + .cp-group, .cp-group + .cp-group, .cp-group + .cp-row { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.cp-title { margin: 0 0 0.45rem; font: 700 0.74rem/1.3 'Inter', 'Noto Sans Telugu', sans-serif; letter-spacing: 0.03em; color: rgba(255, 240, 230, 0.58); }
+.cp-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0 0.85rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); color: #fff7f0;
+  font: 600 0.86rem 'Inter', 'Noto Sans Telugu', sans-serif; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.cp-chip:hover, .cp-chip:focus-visible { background: rgba(255, 193, 99, 0.14); border-color: rgba(255, 193, 99, 0.6); outline: none; }
+.cp-chip.is-on { color: #2a1206; background: #ffc163; border-color: transparent; }
+.cp-chip svg { flex: none; color: #ffc163; }
+.cp-chip.is-on svg { color: #2a1206; }
+.cp-chip--use { border-style: dashed; }
+.cp-count { min-width: 1.35rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; line-height: 1.35rem; text-align: center; color: #5eead4; background: rgba(44, 229, 155, 0.16); }
+.cp-chip.is-on .cp-count { color: #2a1206; background: rgba(42, 18, 6, 0.15); }
+.cp-none { margin: 0.6rem 0 0; font-size: 0.82rem; color: rgba(255, 240, 230, 0.58); }
+@media (max-width: 600px) {
+  .cp-panel { width: 100%; }
+  .cp-chip { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .cp-panel { animation: none; } }

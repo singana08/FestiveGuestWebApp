@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 
-/** The sort picker: a styled menu, because a native <select>'s open list can't be themed. options = [[value, label], …]. */
-export default function SortMenu({ value, options, onChange, label = 'Sort' }) {
+/**
+ * The sort picker: a styled menu, because a native <select>'s open list can't be themed. options = [[value, label], …].
+ * `label` is shown before it ("Sort by") and names it for screen readers.
+ */
+export default function SortMenu({ value, options, onChange, label = 'Sort by' }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrap = useRef(null);
@@ -29,6 +32,8 @@ export default function SortMenu({ value, options, onChange, label = 'Sort' }) {
   };
 
   return (
+    <div className="pb-ctl">
+    <span className="pb-ctl-cap" aria-hidden="true">{label}</span>
     <div className="pb-sort" ref={wrap}>
       <button type="button" className="pb-sort-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`${label}: ${current[1]}`}
         aria-activedescendant={open ? `pb-sort-${options[active][0]}` : undefined}
@@ -45,6 +50,7 @@ export default function SortMenu({ value, options, onChange, label = 'Sort' }) {
           ))}
         </ul>
       )}
+    </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { House, MessageCircle, Luggage, Users, Heart, User, HelpCircle, ShieldCheck, UserPlus, Globe, LogOut, ChevronsLeft, ChevronsRight, Menu, X } from 'lucide-react';
+import { House, MessageCircle, Luggage, Users, Heart, User, HelpCircle, ShieldCheck, UserPlus, Globe, LogOut, ChevronsLeft, ChevronsRight, Menu, X, Crown } from 'lucide-react';
 import '../styles/Shell.css';
 
 /** The brand: the emblem in a white tile, and the name as real text so it stays sharp at any size. */
@@ -54,7 +54,8 @@ export default function SideNav(props) {
         </div>
 
         <nav className="sn-items">
-          {items.map(({ to, icon, label, badge: n, end }) => { const Icon = icon; return (
+          {/* Profile is the name card at the foot (who is signed in), so it isn't listed twice */}
+          {items.filter((i) => i.to !== '/profile').map(({ to, icon, label, badge: n, end }) => { const Icon = icon; return (
             <NavLink key={to} to={to} end={end} className="sn-item" data-tip={label} aria-label={collapsed ? label : undefined}>
               <Icon size={20} aria-hidden="true" />
               <span className="sn-label">{label}</span>
@@ -64,15 +65,18 @@ export default function SideNav(props) {
         </nav>
 
         <div className="sn-foot">
+          <NavLink to="/premium" className="sn-item sn-premium" data-tip="Premium" aria-label={collapsed ? 'Premium' : undefined}>
+            <Crown size={18} aria-hidden="true" /><span className="sn-label">Premium</span>
+          </NavLink>
           {extras.map(({ key, icon, label, onClick }) => { const Icon = icon; return (
             <button key={key} type="button" className="sn-item" data-tip={label} aria-label={collapsed ? label : undefined} onClick={onClick}>
               <Icon size={18} aria-hidden="true" /><span className="sn-label">{label}</span>
             </button>
           ); })}
-          <Link to="/profile" className="sn-me" data-tip={user.name} aria-label={collapsed ? `${user.name}, your profile` : undefined}>
+          <NavLink to="/profile" end className="sn-me" data-tip={user.name} aria-label={collapsed ? `${user.name}, your profile` : undefined}>
             <Avatar user={user} />
             <span className="sn-label"><strong>{user.name}</strong><small>{isAdmin ? 'Admin' : isHost ? 'Local host' : 'Traveller'}</small></span>
-          </Link>
+          </NavLink>
           <button type="button" className="sn-item sn-logout" data-tip="Log out" aria-label={collapsed ? 'Log out' : undefined} onClick={onLogout}>
             <LogOut size={18} aria-hidden="true" /><span className="sn-label">Log out</span>
           </button>
@@ -87,6 +91,7 @@ export default function SideNav(props) {
         </button>
         {moreOpen && (
           <div className="sn-more" role="menu">
+            <Link to="/premium" role="menuitem" className="sn-premium"><Crown size={17} /> Premium</Link>
             <Link to="/help" role="menuitem"><HelpCircle size={17} /> Help</Link>
             {isAdmin && <Link to="/admin" role="menuitem"><ShieldCheck size={17} /> Admin</Link>}
             {extras.map(({ key, icon, label, onClick }) => { const Icon = icon; return (

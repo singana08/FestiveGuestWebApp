@@ -1,10 +1,14 @@
 // The app's toasts and "are you sure?" boxes. <FeedbackHost /> (mounted once in App) draws them,
 // so any page or component can call these without its own toast state.
 let host = null;
-export const connectFeedback = (fn) => { host = fn; return () => { if (host === fn) host = null; }; };
+const early = []; // toasts sent before <FeedbackHost /> mounted (it sits after the pages), shown once it does
+export const connectFeedback = (fn) => { host = fn; early.splice(0).forEach(fn); return () => { if (host === fn) host = null; }; };
 
 /** A short note in the corner. type: 'success' | 'error'. */
-export const toast = (message, type = 'success') => host?.({ toast: { message, type, id: Date.now() } });
+export const toast = (message, type = 'success') => {
+  const req = { toast: { message, type, id: Date.now() } };
+  if (host) host(req); else early.push(req);
+};
 
 /**
  * A styled confirm box; resolves true when confirmed, false on Cancel / Esc / a click outside.

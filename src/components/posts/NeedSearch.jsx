@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { House, Compass, Sparkles, MapPin, CalendarDays, Users, Moon, Pencil, Search, Megaphone, Globe, CheckCircle2, X } from 'lucide-react';
+import { House, Compass, Sparkles, MapPin, CalendarDays, Users, Moon, Pencil, Search, Megaphone, Globe, CheckCircle2, X, Star, Plus } from 'lucide-react';
 import { Stepper } from './PostFormModal';
 import { fmt } from './postUtils';
+import CityPicker from '../CityPicker';
 
 /**
  * Home's search. A guest says what they need (a stay, a guide or both), where, when and for how many;
@@ -23,7 +24,7 @@ const Choice = ({ label, options, value, onChange }) => (
 );
 
 /** The guest's questions. `onCancel` only when editing an earlier search. */
-export function NeedCard({ c, initial, cities, onSubmit, onCancel }) {
+export function NeedCard({ c, initial, cities, counts, mine, onSubmit, onCancel }) {
   const [f, setF] = useState({ what: 'stay', city: '', date: '', people: 1, nights: 1, ...initial });
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
   const today = new Date().toISOString().slice(0, 10);
@@ -34,11 +35,10 @@ export function NeedCard({ c, initial, cities, onSubmit, onCancel }) {
       <Choice label={c.needTitle} value={f.what} onChange={(v) => set('what', v)}
         options={['stay', 'guide', 'both'].map((k) => [k, c.needKinds[k], WHAT_ICONS[k]])} />
       <div className="nd-fields">
-        <label className="nd-field nd-field--where">
-          <span><MapPin size={14} aria-hidden="true" /> {c.needWhere}</span>
-          <input className="rg-input" list="nd-cities" value={f.city} placeholder={c.needWherePh} autoComplete="off" onChange={(e) => set('city', e.target.value)} />
-          <datalist id="nd-cities">{cities.map((ci) => <option key={ci} value={ci} />)}</datalist>
-        </label>
+        <div className="nd-field nd-field--where">
+          <label htmlFor="nd-where"><MapPin size={14} aria-hidden="true" /> {c.needWhere}</label>
+          <CityPicker id="nd-where" inputClassName="rg-input" value={f.city} onChange={(v) => set('city', v)} cities={cities} counts={counts} mine={mine} placeholder={c.needWherePh} ariaLabel={c.needWhere} />
+        </div>
         <label className="nd-field">
           <span><CalendarDays size={14} aria-hidden="true" /> {c.needWhen}</span>
           <input className="rg-input" type="date" min={today} value={f.date} onChange={(e) => set('date', e.target.value)} />
@@ -98,8 +98,8 @@ export function HostNeedCard({ c, initial, hostingCities, onSubmit, onCancel }) 
   );
 }
 
-/** The search in one line, with Edit: "A stay · Guntur · 29 Nov · 2 people · 2 nights". */
-export function NeedSummary({ c, need, isHost, locale, onEdit }) {
+/** The search in one line, with Edit: "A stay · Guntur · 29 Nov · 2 people · 2 nights"; a guest can star it too. */
+export function NeedSummary({ c, need, isHost, locale, onEdit, pinned, onPin }) {
   const Icon = isHost ? Search : WHAT_ICONS[need.what];
   const parts = isHost
     ? [{ any: c.needAllTrips, stay: c.needStays, guide: c.needGuides }[need.what], need.cities.length ? need.cities.join(', ') : c.anywhere,
@@ -111,7 +111,48 @@ export function NeedSummary({ c, need, isHost, locale, onEdit }) {
     <div className="nd-summary">
       <Icon size={17} aria-hidden="true" />
       <p>{parts.filter(Boolean).map((p, i) => <span key={i}>{p}</span>)}</p>
+      {onPin && (
+        <button type="button" className={`nd-edit nd-fav${pinned ? ' is-on' : ''}`} aria-pressed={pinned} title={pinned ? c.unpin : c.pin} onClick={onPin}>
+          <Star size={14} aria-hidden="true" /> <span className="nd-fav-text">{c.favourite}</span>
+        </button>
+      )}
       <button type="button" className="nd-edit" onClick={onEdit}><Pencil size={14} aria-hidden="true" /> {c.edit}</button>
+    </div>
+  );
+}
+
+/**
+ * The guest's searches, one tap apart: favourites (starred) first, then the latest few. One per place and kind of
+ * search, so searching Hyderabad again updates the Hyderabad chip. A date that has passed reads, and opens, as flexible.
+ */
+export function RecentSearches({ c, items, isCurrent, locale, onOpen, onPin, onRemove, onNew }) {
+  const today = new Date().toISOString().slice(0, 10);
+  return (
+    <div className="nd-recent" role="group" aria-label={c.recentLabel}>
+      <span className="nd-recent-label">{c.recentLabel}</span>
+      <div className="nd-recent-list">
+        {items.map((h) => {
+          const on = isCurrent(h);
+          const Icon = WHAT_ICONS[h.what] || House;
+          const when = h.date && h.date >= today ? dayLabel(h.date, locale) : c.needFlexible;
+          return (
+            <span key={`${h.what}:${h.city}`} className={`nd-trip${on ? ' is-on' : ''}${h.pinned ? ' is-pinned' : ''}`}>
+              <button type="button" className="nd-trip-pin" aria-pressed={!!h.pinned} aria-label={`${h.pinned ? c.unpin : c.pin}: ${h.city}`} title={h.pinned ? c.unpin : c.pin} onClick={() => onPin(h)}>
+                <Star size={14} aria-hidden="true" />
+              </button>
+              <button type="button" className="nd-trip-go" aria-current={on || undefined} onClick={() => onOpen(h)}>
+                <Icon size={14} aria-hidden="true" />{h.city}<small>{when}</small>
+              </button>
+              {!on && (
+                <button type="button" className="nd-trip-x" aria-label={`${c.removeSearch}: ${h.city}`} title={c.removeSearch} onClick={() => onRemove(h)}>
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+            </span>
+          );
+        })}
+        <button type="button" className="nd-trip-new" onClick={onNew}><Plus size={14} aria-hidden="true" /> {c.newSearch}</button>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   Camera, Pencil, KeyRound, Lock, Eye, EyeOff, MapPin, Mail, Phone, Bell, Check, X, Copy, Share2,
@@ -13,6 +14,7 @@ import VerifyPhoneDialog from '../components/VerifyPhoneDialog';
 import GalleryEditor from '../components/GalleryEditor';
 import { LoadError } from '../components/Feedback';
 import UpcomingTrip from '../components/UpcomingTrip';
+import DeleteAccount from '../components/DeleteAccount';
 import { toJpeg, putJpeg } from '../utils/image';
 import { VerifiedChip, TrustChip } from '../components/VerifiedBadge';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -412,6 +414,7 @@ function Profile() {
                 <div>
                   <h2>Free during our launch</h2>
                   <p>Every feature is free right now — no subscriptions, no fees.</p>
+                  <Link to="/premium" className="pf-free-link">What Premium will add →</Link>
                 </div>
               </motion.section>
 
@@ -442,6 +445,8 @@ function Profile() {
                 </div>
                 {copied && <p className="pf-copied">Copied to clipboard</p>}
               </motion.section>
+
+              <DeleteAccount />
             </div>
           </div>
         </div>

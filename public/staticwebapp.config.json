@@ -18,6 +18,10 @@
       "statusCode": 200
     },
     {
+      "route": "/sankranti",
+      "rewrite": "/sankranti.html"
+    },
+    {
       "route": "/*",
       "serve": "/index.html",
       "statusCode": 200

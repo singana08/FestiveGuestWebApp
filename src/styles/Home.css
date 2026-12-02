@@ -526,6 +526,13 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
   display: flex; align-items: center; gap: 0.6rem; max-width: 560px; margin: 0 auto;
   padding: 0.35rem 0.5rem 0.35rem 1.1rem; border-radius: 999px; color: var(--hm-amber);
 }
+/* the city picker's panel spans the whole search bar */
+.ex-search { position: relative; }
+.ex-search:has(.cp.is-open) { z-index: 20; } /* open: above the cards that follow (the glass is its own layer) */
+.ex-search .cp { position: static; flex: 1; min-width: 0; }
+.ex-search .cp input { width: 100%; }
+.ex-search input:focus-visible { outline: none; }
+.ex-search:focus-within { box-shadow: 0 0 0 2px rgba(255, 193, 99, 0.55); } /* focus shows on the whole pill */
 .ex-search input {
   flex: 1; min-width: 0; padding: 0.75rem 0; border: 0; background: transparent; outline: none;
   font: 500 1rem 'Inter', sans-serif; color: var(--hm-ink);
@@ -590,3 +597,17 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 @media (max-width: 420px) {
   .ex-cities { grid-template-columns: 1fr; }
 }
+
+/* Sankranti campaign link above the hero heading (until Kanuma) */
+.hm .hm-sankranti {
+  display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; padding: 0.55rem 0.95rem 0.55rem 0.75rem;
+  border-radius: 1rem; text-decoration: none; color: var(--hm-ink);
+  background: linear-gradient(135deg, rgba(231, 192, 122, 0.12), rgba(231, 192, 122, 0.03));
+  border: 1px solid rgba(231, 192, 122, 0.45); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s var(--hm-ease), border-color 0.2s;
+}
+.hm .hm-sankranti:hover { transform: translateY(-2px); border-color: rgba(231, 192, 122, 0.85); }
+.hm-sankranti .hm-sankranti-kite { color: #e7c07a; }
+.hm-sankranti strong { display: block; font-size: 0.95rem; }
+.hm-sankranti small { display: block; font-size: 0.78rem; color: var(--hm-ink-mute); font-weight: 500; }
+.hm-sankranti svg { color: var(--hm-amber); flex-shrink: 0; }
