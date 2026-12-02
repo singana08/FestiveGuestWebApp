@@ -354,10 +354,12 @@ const Registration = () => {
     if (!formData.phone || phoneError) { showToast('Please enter a valid phone number first', 'error'); return; }
     setPhoneOtpSending(true); setPhoneOtpError('');
     try {
-      const res = await api.post('phone-otp/send', { phone: formData.phone });
+      const res = await api.post('phone-otp/send', { phone: formData.phone, purpose: 'register' });
       if (res.data.success) { setPhoneOtpSent(true); setPhoneOtpSessionId(res.data.sessionId); showToast('OTP sent to your phone', 'success'); }
     } catch (err) {
       const msg = err.response?.data?.message || err.message || '';
+      // the number is already on an account: say so here, before any code (not at the last step)
+      if (err.response?.status === 409) { setAccountExists('phone'); setPhoneOtpError(msg); return; }
       if (/not configured/i.test(msg)) {
         setSmsUnavailable(true);
         setPhoneOtpError("Phone codes aren't available right now. You can continue and verify your number later from your profile.");
@@ -745,7 +747,7 @@ const Registration = () => {
                             <input id="rg-phone" type="tel" name="phone" autoComplete="tel-national" required maxLength={10} inputMode="numeric"
                               className={`${inputCls(phoneError || validationErrors.phone, phoneVerified)} rg-input--prefixed${!phoneOtpSent || phoneVerified ? ' has-action' : ''}`}
                               value={formData.phone} placeholder="10-digit mobile number" disabled={phoneVerified}
-                              onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 10); handleInputChange({ target: { name: 'phone', value: v } }); validatePhone(v); clearError('phone'); setPhoneOtpError(''); }}
+                              onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 10); handleInputChange({ target: { name: 'phone', value: v } }); validatePhone(v); clearError('phone'); setPhoneOtpError(''); setAccountExists(a => (a === 'phone' ? null : a)); }}
                               onBlur={e => validatePhone(e.target.value)} />
                             {phoneVerified ? (
                               <span className="rg-verified">
@@ -761,7 +763,12 @@ const Registration = () => {
                           {(phoneError || validationErrors.phone) && <p className="rg-error">{phoneError || validationErrors.phone}</p>}
                           {!phoneVerified && !phoneOtpSent && (
                             phoneOtpError
-                              ? <p className="rg-error" role="alert">{phoneOtpError}</p>
+                              ? <p className="rg-error" role="alert">
+                                  {phoneOtpError}
+                                  {accountExists === 'phone' && (
+                                    <> <button type="button" className="rg-link-btn" onClick={() => navigate('/login')}>Sign in instead</button></>
+                                  )}
+                                </p>
                               : !validationErrors.phone && <p className="rg-note rg-note--soft">We’ll text you a 6-digit code. Every member verifies their phone, so others know you’re real.</p>
                           )}
                           <AnimatePresence initial={false}>
