@@ -611,3 +611,6 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 .hm-sankranti strong { display: block; font-size: 0.95rem; }
 .hm-sankranti small { display: block; font-size: 0.78rem; color: var(--hm-ink-mute); font-weight: 500; }
 .hm-sankranti svg { color: var(--hm-amber); flex-shrink: 0; }
+/* the city pages (/stay/<city>), under the footer links */
+.hm-footer-cities { margin-top: -0.75rem; }
+.hm .hm-footer-cities span { font-size: 0.85rem; color: var(--hm-ink-soft); opacity: 0.75; }

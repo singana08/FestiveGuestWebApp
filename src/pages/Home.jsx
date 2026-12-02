@@ -15,6 +15,7 @@ import { homeCopy } from '../i18n/homeCopy';
 import { sankrantiCopy } from '../i18n/sankrantiCopy';
 import useSEO from '../hooks/useSEO';
 import { PAGES } from '../seo/pages';
+import { CITIES as STAY_CITIES } from '../seo/cities';
 import '../styles/Home.css';
 
 // Line icons for the tiles (the copy keeps its emoji as the key, so both languages share them).
@@ -513,6 +514,10 @@ const Home = ({ user }) => {
                 <Link to="/terms-of-service">{t('termsOfService')}</Link>
                 <Link to="/help">{t('helpSupport')}</Link>
                 <Link to="/safety-guidelines">{t('safetyGuidelines')}</Link>
+              </nav>
+              <nav className="hm-footer-links hm-footer-cities" aria-label="Temporary stays by city">
+                <span>{language === 'te' ? 'తాత్కాలిక బస:' : 'Temporary stays:'}</span>
+                {STAY_CITIES.map((ci) => <Link key={ci.slug} to={`/stay/${ci.slug}`}>{ci.name}</Link>)}
               </nav>
               <div className="hm-social">
                 <span className="hm-social-label">{c.followUs}</span>

@@ -42,6 +42,26 @@
       "rewrite": "/login.html"
     },
     {
+      "route": "/stay/rajahmundry",
+      "rewrite": "/stay-rajahmundry.html"
+    },
+    {
+      "route": "/stay/kakinada",
+      "rewrite": "/stay-kakinada.html"
+    },
+    {
+      "route": "/stay/amalapuram",
+      "rewrite": "/stay-amalapuram.html"
+    },
+    {
+      "route": "/stay/vijayawada",
+      "rewrite": "/stay-vijayawada.html"
+    },
+    {
+      "route": "/stay/hyderabad",
+      "rewrite": "/stay-hyderabad.html"
+    },
+    {
       "route": "/*",
       "serve": "/index.html",
       "statusCode": 200

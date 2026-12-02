@@ -137,7 +137,7 @@ export default function Explore() {
   );
 }
 
-function HostPreview({ h, e, i, onJoin }) {
+export function HostPreview({ h, e, i, onJoin }) {
   const tags = (h.amenities || '').split(',').map((t) => t.trim()).filter(Boolean).slice(0, 4);
   return (
     <motion.article className="hm-glass ex-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE, delay: Math.min(i, 8) * 0.04 }}>

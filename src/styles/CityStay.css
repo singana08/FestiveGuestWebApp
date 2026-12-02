@@ -1,0 +1,11 @@
+/* ═══ City pages (/stay/<city>), on the home page's hm- kit (prefix cs-) ═══ */
+.cs-hero .hm-eyebrow { display: inline-flex; align-items: center; gap: 0.4rem; }
+.cs-hero .hm-lead { max-width: 62ch; margin-left: auto; margin-right: auto; }
+.cs .cs-free { margin-top: 0.9rem; font-size: 0.85rem; color: #a7f3d0; }
+.cs-steps { list-style: none; margin: 0; padding: 0; }
+.cs-safety .hm-head { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.cs-cities { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
+.cs .cs-cities a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1.05rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--hm-ink, #fff7f0); transition: transform 0.2s, border-color 0.2s; }
+.cs .cs-cities a:hover { transform: translateY(-2px); border-color: rgba(255, 193, 99, 0.45); }
+.cs .cs-cities svg { color: var(--hm-amber, #ffc163); }
+@media (prefers-reduced-motion: reduce) { .cs .cs-cities a { transition: none; } .cs .cs-cities a:hover { transform: none; } }

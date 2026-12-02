@@ -2,10 +2,11 @@
 // Pages read it at runtime (useSEO); vite.config.js reads it at build time to give each page its own HTML (title,
 // description, canonical, preview tags, and a short text summary for crawlers that don't run JavaScript), and to
 // write the sitemap. Plain JS, no React, so the build can import it.
+import { CITIES } from './cities.js';
 
 export const SITE_URL = 'https://www.festiveguest.com';
 export const SITE_NAME = 'FestiveGuest';
-export const DEFAULT_DESCRIPTION = 'A community network for interviews, hospital visits, job joining, exams, festivals, and life transitions. Connect with a trusted local host anywhere in India.';
+export const DEFAULT_DESCRIPTION = 'Need a temporary stay in a new city for an exam, interview, hospital visit or festival? Stay with a verified local host, like a homestay with locals. Free to join.';
 export const DEFAULT_IMAGE = {
   url: `${SITE_URL}/assets/og-festiveguest.jpg`, width: 1200, height: 630,
   alt: 'FestiveGuest: find a trusted local host anywhere in India',
@@ -16,11 +17,12 @@ export const fullTitle = (title) => (title ? `${title} | ${SITE_NAME}` : `${SITE
 export const PAGES = {
   '/': {
     file: 'index.html', label: 'Home',
-    title: 'Find a Trusted Local Host Across India',
+    // what people search for: "temporary stay in <city>", "homestay <city>", "stay with locals"
+    title: 'Temporary Stays with Local Hosts in India',
     description: DEFAULT_DESCRIPTION,
-    heading: 'Find a trusted local host, anywhere in India',
+    heading: 'Temporary stays with local hosts, anywhere in India',
     text: [
-      'Going somewhere for an interview, an exam, a hospital visit, a new job or a festival? FestiveGuest connects you with a local host in that city: a room, or someone who knows the way around.',
+      'Need a temporary stay in a new city for an interview, an exam, a hospital visit, a new job or a festival? FestiveGuest lets you stay with locals: a room in a local host’s home, or someone who knows the way around.',
       'Hosts are members like you, with phone-verified profiles, reviews from stays both people confirmed, and safety tools built in. FestiveGuest is free during our launch: no subscription, no fees.',
     ],
   },
@@ -69,4 +71,12 @@ export const PAGES = {
     description: 'Log in to FestiveGuest to connect with a trusted local host in India, or manage your host profile.',
     heading: 'Log in to FestiveGuest',
   },
+  // /stay/<city>: one per city in src/seo/cities.js
+  ...Object.fromEntries(CITIES.map((c) => [`/stay/${c.slug}`, {
+    file: `stay-${c.slug}.html`, label: `Stay in ${c.name}`,
+    title: `Temporary Stay in ${c.name} with a Local Host`,
+    description: `Need a temporary stay in ${c.name} for an exam, interview, hospital visit or festival? Stay with a verified local host in a home nearby. Free to join FestiveGuest.`,
+    heading: `Temporary stay in ${c.name}, with a local host`,
+    text: [c.intro, ...c.reasons.map((r) => `${r.title}: ${r.text}`)],
+  }])),
 };

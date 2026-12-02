@@ -38,6 +38,7 @@ const NotFound        = page(() => import('./pages/NotFound'));
 const Trips           = page(() => import('./pages/Trips'));
 const Saved           = page(() => import('./pages/Saved'));
 const Premium         = page(() => import('./pages/Premium'));
+const CityStay        = page(() => import('./pages/CityStay'));
 
 // ── Static ambient background (CSS-only — no scroll-time repaint cost) ──
 const AppBackground = () => (
@@ -326,6 +327,7 @@ const AppContent = () => {
               <Route path="/admin" element={isAdmin ? <PageTransition><Admin /></PageTransition> : <Navigate to="/login" />} />
               <Route path="/sankranti" element={<PageTransition><Sankranti user={user} /></PageTransition>} />
               <Route path="/story" element={<PageTransition><Story user={user} /></PageTransition>} />
+              <Route path="/stay/:city" element={<PageTransition><CityStay user={user} /></PageTransition>} />
               <Route path="/explore" element={user ? <Navigate to="/posts" replace /> : <PageTransition><Explore /></PageTransition>} />
               <Route path="/help" element={<PageTransition><Help /></PageTransition>} />
               <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
