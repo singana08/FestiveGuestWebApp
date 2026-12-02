@@ -1,0 +1,42 @@
+/* The landing page's Sankranti story (SankrantiTale.jsx): its picture's parts, prefixed tl-. It sits on the film frame
+   of SankrantiFilm.css and uses the overlay cards of Story.css. The captions sit under the picture, so the ground and
+   the river stay clear. */
+.tl-world { position: absolute; inset: 0; transform-origin: 100% 100%; }
+.tl-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.tl .fs-bar { position: static; min-height: 0; padding: 0.95rem 0.35rem 0.15rem; background: none; border-radius: 0; align-items: flex-start; }
+/* room for the shot number and two lines of caption (three on phones), so the longest never clips */
+.tl .fs-caption { height: 3.9em; }
+.tl .fs-caption-text { top: 0; bottom: auto; line-height: 1.4; }
+@media (max-width: 520px) { .tl .fs-caption { height: 5.3em; } }
+
+.tl-land { fill: #1c1030; stroke: rgba(255, 255, 255, 0.08); }
+.tl-charminar { fill: #2d1a4a; stroke: rgba(255, 255, 255, 0.16); }
+.tl-arch { fill: #120a1f; }
+.tl-finial { stroke: rgba(255, 255, 255, 0.45); stroke-width: 2; stroke-linecap: round; }
+.tl-waves path { stroke: rgba(255, 255, 255, 0.18); stroke-width: 2; stroke-linecap: round; animation: tl-drift 4s ease-in-out infinite alternate; }
+@keyframes tl-drift { to { transform: translateX(14px); } }
+.tl-pier { fill: #261742; }
+.tl-arc { fill: none; stroke: #7d68b5; stroke-width: 3; }
+.tl-hanger { stroke: rgba(160, 140, 220, 0.6); stroke-width: 1.2; }
+.tl-deck { fill: #3b2763; stroke: rgba(255, 255, 255, 0.2); }
+.tl-trunk { fill: none; stroke: #6b4a33; stroke-width: 5; stroke-linecap: round; }
+.tl-fronds path { fill: none; stroke: #2f8a25; stroke-width: 4; stroke-linecap: round; }
+.tl-wall { fill: #3a2152; stroke: rgba(255, 255, 255, 0.14); }
+.tl-roof { fill: #9c4428; }
+.tl-tiles { fill: none; stroke: rgba(40, 10, 10, 0.45); stroke-width: 1.5; }
+.tl-door { fill: #1a0f2b; }
+.tl-wheel { fill: #1b1030; stroke: #ffc163; stroke-width: 2; }
+.tl-signal { fill: none; stroke: url(#tl-route); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255, 140, 60, 0.6)); }
+.tl-string { fill: none; stroke: rgba(255, 247, 240, 0.5); stroke-width: 0.9; }
+.tl-kite-ribs { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; }
+.tl-kite-tail { fill: none; stroke-width: 1.6; }
+.tl-sway { transform-box: fill-box; transform-origin: 50% 20%; animation: tl-sway 2.8s ease-in-out infinite alternate; }
+@keyframes tl-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg) translateY(-3px); } }
+.tl-muggu { fill: none; stroke: #fff7f0; stroke-width: 1.4; stroke-linecap: round; }
+.tl-fire { transform-box: fill-box; transform-origin: 50% 100%; animation: tl-flicker 0.45s ease-in-out infinite alternate; }
+@keyframes tl-flicker { to { transform: scaleY(0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-waves path, .tl-sway, .tl-fire { animation: none; }
+}

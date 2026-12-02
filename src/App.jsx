@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
-import { Menu, X, HelpCircle, Globe, MessageSquare, LogOut, Gift } from 'lucide-react';
+import { Menu, X, HelpCircle, Globe, MessageSquare, LogOut, LogIn, Gift } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NotificationProvider, useNotifications } from './contexts/NotificationContext';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
@@ -233,7 +233,7 @@ const AppContent = () => {
               transition={{ duration: 0.15 }}
               style={{ display: 'flex' }}
             >
-              {menuOpen ? <X size={26} /> : <Menu size={26} />}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </motion.span>
           </AnimatePresence>
         </button>
@@ -243,7 +243,7 @@ const AppContent = () => {
                 <HelpCircle size={17} /> {t('help')}
               </Link>
               <Link to="/login" className={`nav-item ${isActive('/login') ? 'active' : ''}`}>
-                {t('login')}
+                <LogIn size={17} /> {t('login')}
               </Link>
               <Link to="/?register=true" className="nav-item nav-cta">
                 {t('register')}

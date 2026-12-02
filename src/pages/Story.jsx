@@ -6,7 +6,7 @@ import {
   BadgeCheck, Handshake, Compass, CalendarCheck, IndianRupee, Luggage,
 } from 'lucide-react';
 import DisclaimerModal from '../components/DisclaimerModal';
-import { Person, Emblem } from '../components/story/Figures';
+import { Person, Emblem, Tower } from '../components/story/Figures';
 import { useLanguage } from '../i18n/LanguageContext';
 import { homeCopy } from '../i18n/homeCopy';
 import useSEO from '../hooks/useSEO';
@@ -93,20 +93,6 @@ const House = ({ x, w, h, lit = true }) => (
 );
 
 const TOWERS = [[712, 38, 118], [756, 46, 172], [808, 38, 138], [852, 54, 214], [912, 40, 152], [958, 34, 108]];
-const Tower = ({ x, w, h }) => {
-  const windows = [];
-  for (let r = 0; r < Math.floor((h - 18) / 16); r += 1) {
-    for (let c = 0; c < Math.floor((w - 10) / 12); c += 1) {
-      if ((r * 7 + c * 3 + x) % 4 !== 0) windows.push(<rect key={`${r}-${c}`} x={x + 7 + c * 12} y={455 - h + 12 + r * 16} width={6} height={8} rx={1} />);
-    }
-  }
-  return (
-    <g>
-      <rect x={x} y={455 - h} width={w} height={h} rx={3} fill="#231438" stroke="rgba(255,255,255,0.14)" />
-      <g fill="rgba(255, 193, 99, 0.55)">{windows}</g>
-    </g>
-  );
-};
 
 const STARS = [[60, 60], [140, 120], [230, 40], [320, 95], [410, 30], [500, 80], [590, 45], [660, 120], [740, 60], [820, 30], [900, 95], [960, 50], [380, 170], [120, 220], [560, 190]];
 

@@ -19,6 +19,22 @@ export const Person = ({ color, bag, phone, arm = 'down' }) => (
   </g>
 );
 
+/** A city tower block with lit windows, standing on y = base. */
+export const Tower = ({ x, w, h, base = 455 }) => {
+  const windows = [];
+  for (let r = 0; r < Math.floor((h - 18) / 16); r += 1) {
+    for (let c = 0; c < Math.floor((w - 10) / 12); c += 1) {
+      if ((r * 7 + c * 3 + x) % 4 !== 0) windows.push(<rect key={`${r}-${c}`} x={x + 7 + c * 12} y={base - h + 12 + r * 16} width={6} height={8} rx={1} />);
+    }
+  }
+  return (
+    <g>
+      <rect x={x} y={base - h} width={w} height={h} rx={3} fill="#231438" stroke="rgba(255,255,255,0.14)" />
+      <g fill="rgba(255, 193, 99, 0.55)">{windows}</g>
+    </g>
+  );
+};
+
 /** Lights that burst out around the emblem (burst: 0 → 1). Sizes in cqw, so the parent must be a size container. */
 function Light({ burst, angle, color }) {
   const x = useTransform(burst, (v) => `${Math.cos(angle) * v * 36}cqw`);

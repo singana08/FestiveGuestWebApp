@@ -8,13 +8,6 @@
 
 @property --sk-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
-/* full size on desktop (App.css draws the frame at 75% and pages at 90%) */
-@media (min-width: 1001px) {
-  html:has(.app-container.theme-dark .sk) { zoom: 1; --z: 1; font-size: 16px; }
-  .app-container.theme-dark main.content:has(.sk) { zoom: 1; --z: 1; }
-  .app-container.theme-dark.has-shell main.content:has(.sk) { margin-left: var(--side); }
-}
-
 .sk {
   --sk-ink: #f8f6f2;
   --sk-soft: rgba(248, 246, 242, 0.84);

@@ -25,6 +25,15 @@
   font-family: 'Inter', sans-serif;
 }
 
+/* Desktop: the public pages (home, explore, city pages, story, sankranti; all carry .hm) are drawn at full size,
+   not the app's 75–90% (App.css). For a member the sidebar keeps its 75%; only the page is scaled back up
+   (0.75 × 4/3 = 1), with its margin set to match the sidebar's drawn width. */
+@media (min-width: 1001px) {
+  html:has(.app-container.theme-dark:not(.has-shell) .hm) { zoom: 1; --z: 1; font-size: 16px; }
+  .app-container.theme-dark main.content:has(.hm) { zoom: 1; --z: 1; }
+  .app-container.theme-dark.has-shell main.content:has(.hm) { zoom: calc(4 / 3); margin-left: calc(var(--side) * 0.75); }
+}
+
 .hm h1, .hm h2, .hm h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--hm-ink); margin: 0; }
 .hm p { color: var(--hm-ink-soft); margin: 0; }
 .hm a { font-weight: 600; }
@@ -171,13 +180,13 @@
   font-size: 0.5em; font-weight: 700; letter-spacing: -0.01em;
   color: var(--hm-ink-soft);
 }
-@media (min-width: 1021px) { .hm .hm-h1 { font-size: clamp(2rem, 2.8vw, 2.5rem); } }
+@media (min-width: 1021px) { .hm .hm-h1 { font-size: clamp(2.25rem, 2.9vw, 3rem); } }
 
 /* Telugu glyphs run ~25% wider than Latin and stack vowel signs above and
    below, so the headline needs a smaller size and looser leading to keep
    the longest rotating phrase on one line without clipping. */
 body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 1.32; letter-spacing: -0.01em; }
-@media (min-width: 1021px) { body[lang='te'] .hm .hm-h1 { font-size: clamp(1.55rem, 2.1vw, 2rem); } }
+@media (min-width: 1021px) { body[lang='te'] .hm .hm-h1 { font-size: clamp(1.75rem, 2.3vw, 2.4rem); } }
 
 .hm-rot { display: inline-grid; }
 .hm-rot-word { grid-area: 1 / 1; padding-bottom: 0.06em; }
@@ -202,7 +211,8 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 .hm-scale { perspective: 1400px; perspective-origin: 50% 35%; }
 @media (min-width: 1021px) {
   .hm-hero { min-height: 0; }
-  .hm-scale { transform: scale(0.8); margin: -48px -52px; }
+  /* the bottom keeps room for the floating reply card (3 lines at full size) above the EXAMPLE note */
+  .hm-scale { transform: scale(0.8); margin: -48px -52px -16px; }
 }
 .hm-scene {
   position: relative; width: 520px; height: 480px;
@@ -320,8 +330,11 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 
 /* ═══════════════ SECTIONS ═══════════════ */
 .hm-section { position: relative; padding: clamp(2.5rem, 5vw, 3.75rem) 0; }
+/* the Sankranti story film (SankrantiTale.jsx), framed like the one on /sankranti */
+.hm-tale { max-width: 960px; margin: 0 auto; padding: 0.75rem; border-radius: 28px; }
+.hm-tale-cta { display: flex; justify-content: center; margin-top: 1.75rem; }
 .hm-head { text-align: center; max-width: 44rem; margin: 0 auto clamp(2.25rem, 5vw, 3.5rem); }
-.hm .hm-h2 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+.hm .hm-h2 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
 .hm .hm-lead { margin-top: 0.8rem; font-size: 1rem; line-height: 1.7; }
 
 /* Purpose tiles */

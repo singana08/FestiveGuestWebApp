@@ -10,6 +10,7 @@ import {
   Handshake, Compass, CalendarCheck, IndianRupee, IdCard,
 } from 'lucide-react';
 import DisclaimerModal from '../components/DisclaimerModal';
+import SankrantiTale from '../components/story/SankrantiTale';
 import { useLanguage } from '../i18n/LanguageContext';
 import { homeCopy } from '../i18n/homeCopy';
 import { sankrantiCopy } from '../i18n/sankrantiCopy';
@@ -217,6 +218,7 @@ const Home = ({ user }) => {
   useSEO(PAGES['/']);
   const { language, t } = useLanguage();
   const c = homeCopy[language] || homeCopy.en;
+  const tale = (sankrantiCopy[language] || sankrantiCopy.en).tale;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const reduce = useReducedMotion();
@@ -316,6 +318,21 @@ const Home = ({ user }) => {
               </div>
 
               <HeroScene s={c.scene} interactive={finePointer && !reduce} />
+            </div>
+          </section>
+
+          {/* ═════════ A SANKRANTI STORY, in pictures ═════════ */}
+          <section className="hm-section" aria-labelledby="hm-tale-title">
+            <div className="hm-container">
+              <Reveal className="hm-head">
+                <span className="hm-eyebrow hm-glass">{tale.eyebrow}</span>
+                <h2 className="hm-h2" id="hm-tale-title">{tale.heading}</h2>
+                <p className="hm-lead">{tale.sub}</p>
+              </Reveal>
+              <div className="hm-glass hm-tale" lang={language}><SankrantiTale copy={tale} /></div>
+              <div className="hm-tale-cta">
+                <Link to="/sankranti" className="hm-btn hm-btn-primary">{tale.cta} <ArrowRight size={18} /></Link>
+              </div>
             </div>
           </section>
 

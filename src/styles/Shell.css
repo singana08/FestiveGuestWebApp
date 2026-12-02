@@ -106,7 +106,7 @@
 .sn-phone-top, .sn-tabs { display: none; }
 
 @media (max-width: 767px) {
-  .app-container.theme-dark.has-shell, .app-container.theme-dark.has-shell.nav-collapsed { --side: 0px; --nav-height: 56px; }
+  .app-container.theme-dark.has-shell, .app-container.theme-dark.has-shell.nav-collapsed { --side: 0px; --nav-height: 52px; }
   .has-shell .pb-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .has-shell .pb-chat-window, .has-shell .chat-widget { bottom: calc(70px + env(safe-area-inset-bottom)); }
   .sn { display: none; }
@@ -118,9 +118,11 @@
     height: var(--nav-height); padding: 0 0.9rem;
     background: rgba(18, 10, 31, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .sn-phone-top .sn-mark { width: 38px; height: 38px; border-radius: 11px; }
-  .sn-phone-top .sn-word-name { font-size: 1.1rem; }
-  .sn-more-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; cursor: pointer; color: #fff7f0; background: rgba(255, 255, 255, 0.08); }
+  .sn-phone-top .sn-logo { gap: 0.5rem; }
+  .sn-phone-top .sn-mark { width: 32px; height: 32px; border-radius: 9px; }
+  .sn-phone-top .sn-word-name { font-size: 1rem; }
+  .sn-phone-top .sn-word small { font-size: 0.62rem; }
+  .sn-more-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; color: #fff7f0; background: rgba(255, 255, 255, 0.08); }
   .sn-more {
     position: absolute; top: calc(100% + 6px); right: 0.7rem; min-width: 210px; display: grid; padding: 0.35rem;
     border-radius: 14px; background: #1d1329; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
