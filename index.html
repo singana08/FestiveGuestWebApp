@@ -2,10 +2,11 @@
 <html lang="en" class="boot-dark">
   <head>
     <meta charset="UTF-8" />
-    <!-- the round "fg" handshake mark (favicon.ico holds 16, 32 and 48px); the wide logo blurred in search results -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- the round "fg" handshake mark, redrawn as a vector with a bold cut for small sizes (icon.svg; favicon.ico holds
+         16/32/48px). ?v= changes the address so browsers drop an old saved icon: bump it whenever the icon changes. -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+    <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FF6B35" />
     <style>

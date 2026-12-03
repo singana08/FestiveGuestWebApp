@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 102 820 820"><circle cx="538" cy="512" r="410" fill="#fff"/>
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ff8f1f"/><stop offset="1" stop-color="#e2500c"/></linearGradient>
+    <linearGradient id="g" x1="0.3" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#8cc63f"/><stop offset="1" stop-color="#2e8b1e"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- f: hooked top, long italic stem, loop at the foot -->
+    <path stroke="url(#o)" stroke-width="86" d="M424 318 C432 276 388 258 356 288 C318 324 290 430 262 540 C244 612 226 676 226 714"/>
+    <path stroke="url(#o)" stroke-width="52" d="M226 714 C228 760 280 752 306 700 C336 640 346 560 318 500"/>
+    <!-- the f's crossbar, which is the guest's arm reaching to shake hands -->
+    <path stroke="url(#o)" stroke-width="62" d="M196 472 C250 486 304 440 378 444 C436 448 482 470 522 500"/>
+    <!-- g: the host's arm, the bowl and the descender loop -->
+    <path stroke="url(#g)" stroke-width="66" d="M770 410 C700 392 620 440 520 488"/>
+    <path stroke="url(#g)" stroke-width="58" d="M742 452 C706 430 654 462 656 514 C658 566 724 566 744 512"/>
+    <path stroke="url(#g)" stroke-width="72" d="M764 430 C770 520 760 600 744 650 C722 718 660 752 610 736 C570 722 580 686 626 680 C682 672 716 650 742 612"/>
+  </g>
+  <!-- the two hands meeting -->
+  <ellipse cx="532" cy="506" rx="40" ry="27" transform="rotate(22 532 506)" fill="#f26a10"/>
+  <ellipse cx="494" cy="518" rx="34" ry="22" transform="rotate(-12 494 518)" fill="#3f9a25"/>
+  <!-- the host's head and backpack -->
+  <circle cx="718" cy="312" r="64" fill="url(#g)"/>
+  <rect x="790" y="388" width="92" height="152" rx="40" fill="#78b62c"/>
+  </svg>
