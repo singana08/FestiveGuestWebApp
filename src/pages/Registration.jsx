@@ -112,6 +112,8 @@ const Registration = () => {
   const [otpSent, setOtpSent] = useState(false);
   const [verifiedEmail, setVerifiedEmail] = useState('');
   const [emailVerified, setEmailVerified] = useState(false);
+  // The API's proof of the email (from the code or Google), sent with auth/register: it won't sign up an address without it.
+  const [emailToken, setEmailToken] = useState('');
   const [otpSending, setOtpSending] = useState(false);
   const [phoneOtpSent, setPhoneOtpSent] = useState(false);
   const [phoneOtpSending, setPhoneOtpSending] = useState(false);
@@ -267,12 +269,11 @@ const Registration = () => {
       } catch { navigate('/'); return; }
 
       const finalLocation = formData.city === 'Other' ? formData.otherCity : formData.city;
-      const googlePassword = isGoogleUser
-        ? Array.from(crypto.getRandomValues(new Uint8Array(18))).map(b => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%'[b % 65]).join('')
-        : null;
       const payload = {
         email: verifiedEmail,
-        password: isGoogleUser ? googlePassword : formData.password,
+        emailVerificationToken: emailToken,
+        // Google members sign in with Google: the API gives them a random password nobody knows.
+        password: isGoogleUser ? undefined : formData.password,
         name: formData.name,
         phone: formData.phone,
         phoneVerificationToken: phoneVerificationToken || undefined,
@@ -312,6 +313,8 @@ const Registration = () => {
         setServerError(m); showToast(m, 'error');
       } else {
         setServerError(msg); showToast('Registration failed: ' + msg, 'error');
+        // The email proof lasts 30 minutes: past that, back to step 1 to verify the email again.
+        if (/verify your email/i.test(msg)) { setEmailVerified(false); setEmailToken(''); setIsGoogleUser(false); setCurrentStep(1); }
       }
     } finally {
       setLoading(false);
@@ -340,7 +343,7 @@ const Registration = () => {
     try {
       const res = await api.post('email/validate-otp', { email: formData.email, otpCode: verificationOTP });
       if (res.data.success) {
-        setVerifiedEmail(formData.email); setEmailVerified(true); setOtpSent(false); setVerificationOTP(''); setOtpError('');
+        setVerifiedEmail(formData.email); setEmailVerified(true); setEmailToken(res.data.verificationToken || ''); setOtpSent(false); setVerificationOTP(''); setOtpError('');
         showToast(res.data?.message || 'Email verified', 'success');
       }
     } catch (err) {
@@ -399,6 +402,7 @@ const Registration = () => {
         setFormData(prev => ({ ...prev, name: name || prev.name, email }));
         setVerifiedEmail(email);
         setEmailVerified(true);
+        setEmailToken(res.data.verificationToken || '');
         setIsGoogleUser(true);
         showToast('Google account verified! Please complete your profile.', 'success');
       } else {
