@@ -129,6 +129,7 @@ const PrivacyPolicy = () => {
             <li><strong>When you delete your account</strong> (Profile → Delete my account), your profile, photos, posts, saved hosts and blocks are deleted straight away, and your name, email and phone number are removed. Open requests and upcoming stays are cancelled and the other person is told.</li>
             <li><strong>What stays:</strong> messages and reviews you wrote stay with the people you sent them to, shown as “Deleted member”, and past stays stay on the other person’s record the same way. Reports made by or about you are kept by our safety team.</li>
             <li>A record that an account existed, with no name, email or phone, is kept so old conversations still make sense. You can join again later with the same email or phone.</li>
+            <li><strong>Backups:</strong> so a mistake can be undone, we keep backup copies of our records for 30 days, stored in India. Anything deleted, including a deleted account, is gone from the backups within 30 days, and deleted photos within 14 days.</li>
             <li>Communication records: 3 years from last communication</li>
           </ul>
         </section>

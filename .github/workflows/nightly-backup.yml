@@ -1,0 +1,48 @@
+name: Nightly backup of live data
+
+# Every night at 02:00 IST: copies every table of the live storage account (stfestiveguest, except
+# the Functions log tables) to stfestiveguestbackup, under tables/<date>/. Copies older than 30 days
+# delete themselves (a lifecycle rule on that account). To restore, see .github/scripts/table-backup.cjs.
+on:
+  schedule:
+    - cron: '30 20 * * *' # 20:30 UTC = 02:00 IST
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # festiveguest-backup can only read live tables and write into the backup container, and
+      # GitHub can sign in as it only from this repo's main branch.
+      - name: Sign in to Azure as festiveguest-backup
+        uses: azure/login@v2
+        with:
+          client-id: 6ae215f9-433e-4673-b507-1314462b21fc
+          tenant-id: 89294531-900a-4556-9453-55e9496acf07
+          allow-no-subscriptions: true
+
+      - name: Copy every table
+        run: |
+          cd "$RUNNER_TEMP"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @azure/data-tables@13 @azure/identity@4
+          cp "$GITHUB_WORKSPACE/.github/scripts/table-backup.cjs" .
+          node table-backup.cjs backup stfestiveguest out
+
+      - name: Upload to stfestiveguestbackup
+        run: >
+          az storage blob upload-batch --auth-mode login --account-name stfestiveguestbackup
+          -d tables --destination-path "$(date -u +%Y-%m-%d)" -s "$RUNNER_TEMP/out"
+          --overwrite --only-show-errors -o none
