@@ -3,6 +3,7 @@
 // description, canonical, preview tags, and a short text summary for crawlers that don't run JavaScript), and to
 // write the sitemap. Plain JS, no React, so the build can import it.
 import { CITIES } from './cities.js';
+import { sankrantiCopy } from '../i18n/sankrantiCopy.js';
 
 export const SITE_URL = 'https://www.festiveguest.com';
 export const SITE_NAME = 'FestiveGuest';
@@ -26,14 +27,19 @@ export const PAGES = {
       'Hosts are members like you, with phone-verified profiles, reviews from stays both people confirmed, and safety tools built in. FestiveGuest is free during our launch: no subscription, no fees.',
     ],
   },
+  // English like the page Google renders (it has no saved language), with the Telugu for Telugu searches. Both
+  // spellings people type, Sankranti and Sankranthi, are in the words; nothing hidden.
   '/sankranti': {
-    file: 'sankranti.html', label: 'Sankranti', lang: 'te',
-    title: 'ఇంకొకరికి చోటు — ఈ సంక్రాంతి, గోదావరి ఇళ్లలో',
-    description: 'సంక్రాంతి అంటేనే ఇంటికి రావడం. గోదావరి కుటుంబాలు ఇంకొకరికి చోటు చేస్తున్నాయి. One more at the table: host a guest, or find a home for Sankranti.',
-    heading: 'ఇంకొకరికి చోటు — ఈ సంక్రాంతి, గోదావరి ఇళ్లలో',
+    file: 'sankranti.html', label: 'Sankranti', lang: 'en',
+    title: sankrantiCopy.en.seoTitle,
+    description: sankrantiCopy.en.seoDesc,
+    heading: 'Sankranti (Sankranthi) 2027 in the Godavari villages: one more at the table',
     text: [
-      'సంక్రాంతి అంటేనే ఇంటికి రావడం: భోగి మంటలు, ముగ్గులు, పిండి వంటలు, గాలిపటాలు, కనుమ. గోదావరి కుటుంబాలు పండుగకు ఇంకొకరికి చోటు చేస్తున్నాయి.',
-      'One more at the table: Godavari families are making room for a guest this Sankranti. Join as a host, or find a home for the festival.',
+      sankrantiCopy.en.lead,
+      'Sankranti, also written Sankranthi and called Pedda Panduga in the Godavari districts (Makar Sankranti or Pongal elsewhere), runs four days in 2027: Bhogi on Thursday 14 January, Sankranti on Friday 15, Kanuma on Saturday 16 and Mukkanuma on Sunday 17.',
+      'Bhogi fires before dawn, muggulu at every door, Haridasulu and Gangireddulu in the lanes, pindi vantalu, kites, and on Kanuma the Prabhala Theertham in Konaseema.',
+      'Stay with a family in Konaseema (Amalapuram), Rajahmundry or Kakinada: find a home for the festival, or join as a host. FestiveGuest is free during our launch.',
+      `${sankrantiCopy.te.seoTitle}. ${sankrantiCopy.te.lead}`,
     ],
     image: { url: `${SITE_URL}/assets/og-sankranti.jpg`, width: 1199, height: 629, alt: 'Sankranti in Godavari homes' },
     // the headings' serif starts loading with the page, while the start-up loader still shows
