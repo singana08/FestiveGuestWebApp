@@ -37,7 +37,7 @@ export default function useSEO({ title, description, noindex = false, image } = 
     // Query strings/hashes are navigation state, not a distinct resource —
     // canonical (and the og:url that should match it) point at the clean path.
     const canonicalUrl = `${SITE_URL}${window.location.pathname}`;
-    document.title = full;
+    document.title = (import.meta.env.VITE_ENV === 'uat' ? '[UAT] ' : '') + full;
     setMetaTag('name', 'description', desc);
     setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     setMetaTag('property', 'og:title', full);

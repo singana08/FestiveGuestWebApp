@@ -1,4 +1,5 @@
 import * as signalR from "@microsoft/signalr";
+import { API_HOST } from "./api";
 
 class ChatService {
   constructor() {
@@ -19,7 +20,7 @@ class ChatService {
       }
     }
 
-    const hubUrl = "https://festive-guest-api.azurewebsites.net/chathub";
+    const hubUrl = `${API_HOST}/chathub`;
     
     this.connection = new signalR.HubConnectionBuilder()
       .withUrl(hubUrl, {

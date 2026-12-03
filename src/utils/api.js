@@ -1,15 +1,12 @@
 import axios from 'axios';
 
-// Determine base URL based on environment
-const getBaseURL = () => {
-  // Use production API
-  return 'https://festive-guest-api.azurewebsites.net/api';
-  // return 'http://localhost:7219/api';
-};
+// The live API, unless the build sets VITE_API_URL: the UAT build does, and so can .env.local for a local API
+// (http://localhost:7219). The chat hub lives on the same host.
+export const API_HOST = import.meta.env.VITE_API_URL || 'https://festive-guest-api.azurewebsites.net';
 
 // Create axios instance with security defaults
 const api = axios.create({
-  baseURL: getBaseURL(),
+  baseURL: `${API_HOST}/api`,
   timeout: 60000 // 60 second timeout
 });
 

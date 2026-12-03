@@ -91,3 +91,10 @@ p {
 ::-webkit-scrollbar-thumb:hover { background: #FF6B35; }
 
 ::selection { background: rgba(255, 107, 53, 0.2); color: #1A1A2E; }
+
+/* UAT build only (main.jsx adds it): a tab hanging from the top edge, so the test site never passes for live. */
+.uat-tag {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483000; pointer-events: none;
+  padding: 2px 10px 3px; border-radius: 0 0 8px 8px; background: #ffb020; color: #1a0f00;
+  font: 700 11px/1.4 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+}

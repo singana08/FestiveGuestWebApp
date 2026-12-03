@@ -24,6 +24,14 @@ if (location.hostname === 'www.festiveguest.com') {
   document.head.appendChild(beacon)
 }
 
+// The UAT build wears a tag on every page, so nobody mistakes it for the live site.
+if (import.meta.env.VITE_ENV === 'uat') {
+  const tag = document.createElement('div')
+  tag.className = 'uat-tag'
+  tag.textContent = 'UAT · test site'
+  document.body.appendChild(tag)
+}
+
 // The start-up loader (index.html) plays at least one full round (1.8s), counted from when its image arrived;
 // if the app took longer, it finishes the round in progress. Then it fades out over the app.
 const boot = document.getElementById('boot')
