@@ -194,6 +194,7 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 
 .hm-sub { font-size: clamp(0.95rem, 1.2vw, 1.05rem); line-height: 1.72; max-width: 35rem; }
 .hm-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+.hm-head .hm-cta-row { justify-content: center; } /* buttons follow a centred heading block (city pages, Explore) */
 
 .hm-trust { display: flex; flex-wrap: wrap; gap: 0.55rem 1.4rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .hm-trust li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; color: var(--hm-ink-soft); font-weight: 500; }
@@ -599,7 +600,6 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 .ex-cities strong { font-size: 0.85rem; color: var(--hm-amber); white-space: nowrap; }
 .ex .ex-none { color: var(--hm-ink-mute); }
 .ex-join { text-align: center; }
-.ex-join .hm-cta-row { justify-content: center; }
 
 /* "Or browse hosts first" under the home hero's buttons */
 .hm .hm-browse { margin-top: 1rem; }
