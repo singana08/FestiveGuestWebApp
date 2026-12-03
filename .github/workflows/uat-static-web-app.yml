@@ -1,0 +1,38 @@
+name: UAT website (uat.festiveguest.com)
+
+# Every push to the uat branch builds the site against the UAT API and deploys it to the
+# festiveguest-uat Static Web App. The live site is deployed by the other workflow, from main.
+on:
+  push:
+    branches:
+      - uat
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # UAT must stay out of Google: a second copy of the pages would compete with the live ones.
+      - name: Keep UAT out of search results
+        run: |
+          node -e "
+            const fs = require('fs'), f = 'public/staticwebapp.config.json';
+            const c = JSON.parse(fs.readFileSync(f, 'utf8'));
+            c.globalHeaders['X-Robots-Tag'] = 'noindex, nofollow';
+            fs.writeFileSync(f, JSON.stringify(c, null, 2));
+          "
+
+      - name: Build and deploy
+        uses: Azure/static-web-apps-deploy@v1
+        env:
+          VITE_API_URL: https://festive-guest-api-uat.azurewebsites.net
+          VITE_ENV: uat
+          # The same Google sign-in key as live; uat.festiveguest.com is one of its allowed origins.
+          VITE_GOOGLE_CLIENT_ID: 115871226572-suvhobkbns1jaon7ge44s9097qsh9rgh.apps.googleusercontent.com
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_UAT }}
+          action: upload
+          app_location: /
+          output_location: build
