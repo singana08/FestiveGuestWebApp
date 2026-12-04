@@ -4,6 +4,10 @@
 // fires, muggulu and gobbemmalu, Haridasulu, Gangireddulu, pindi vantalu, the harvest, kites, Kanuma and the Prabhala
 // Theertham), each ending with the room it makes for one more. English says "Sankranti (Pongal)" once, for others.
 // The people in `matches` are examples, and the page says so.
+// The campaign runs through Mukkanuma, 17 Jan 2027 (IST): after that the home page's Sankranti button and popup
+// disappear and /sankranti sends visitors to the home page.
+export const SANKRANTI_ENDS = new Date('2027-01-18T00:00:00+05:30');
+
 export const sankrantiCopy = {
   te: {
     seoTitle: 'సంక్రాంతి 2027: గోదావరి పల్లెల్లో, ఒక కుటుంబంతో పండుగ',
@@ -157,6 +161,9 @@ export const sankrantiCopy = {
       hostFrom: 'హోస్ట్ · కడియం',
       reply: 'సంక్రాంతికి మా ఇంటికి రండి! మీ నలుగురికీ చోటుంది 🙂',
       cta: 'సంక్రాంతికి హోస్ట్‌ను వెతకండి',
+      ctaHost: 'ఈ సంక్రాంతికి ఒక అతిథికి చోటివ్వండి',
+      watch: '30 సెకన్ల కథ చూడండి',
+      close: 'మూసివేయండి',
       pause: 'ఆపండి',
       play: 'చూపించండి',
       replay: 'మళ్ళీ చూడండి',
@@ -317,6 +324,9 @@ export const sankrantiCopy = {
       hostFrom: 'Host · Kadiyam',
       reply: 'Come home for Sankranti! There’s room for all four of you 🙂',
       cta: 'Find a host for Sankranti',
+      ctaHost: 'Host a guest this Sankranti',
+      watch: 'Watch the 30-second story',
+      close: 'Close',
       pause: 'Pause',
       play: 'Play',
       replay: 'Watch again',

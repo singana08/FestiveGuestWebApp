@@ -3,7 +3,7 @@
 // description, canonical, preview tags, and a short text summary for crawlers that don't run JavaScript), and to
 // write the sitemap. Plain JS, no React, so the build can import it.
 import { CITIES } from './cities.js';
-import { sankrantiCopy } from '../i18n/sankrantiCopy.js';
+import { sankrantiCopy, SANKRANTI_ENDS } from '../i18n/sankrantiCopy.js';
 
 export const SITE_URL = 'https://www.festiveguest.com';
 export const SITE_NAME = 'FestiveGuest';
@@ -27,9 +27,11 @@ export const PAGES = {
       'Hosts are members like you, with phone-verified profiles, reviews from stays both people confirmed, and safety tools built in. FestiveGuest is free during our launch: no subscription, no fees.',
     ],
   },
+  // Nothing on the site links here (the home page's popup tells the story); it stays for Google, which finds it in
+  // the sitemap. A build after Mukkanuma (SANKRANTI_ENDS) leaves it out; the app then sends /sankranti home.
   // English like the page Google renders (it has no saved language), with the Telugu for Telugu searches. Both
   // spellings people type, Sankranti and Sankranthi, are in the words; nothing hidden.
-  '/sankranti': {
+  ...(Date.now() < SANKRANTI_ENDS.getTime() && { '/sankranti': {
     file: 'sankranti.html', label: 'Sankranti', lang: 'en',
     title: sankrantiCopy.en.seoTitle,
     description: sankrantiCopy.en.seoDesc,
@@ -44,7 +46,7 @@ export const PAGES = {
     image: { url: `${SITE_URL}/assets/og-sankranti.jpg`, width: 1199, height: 629, alt: 'Sankranti in Godavari homes' },
     // the headings' serif starts loading with the page, while the start-up loader still shows
     head: ['<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@500;700&display=swap" />'],
-  },
+  } }),
   '/help': {
     file: 'help.html', label: 'Help',
     title: 'Help & Support',

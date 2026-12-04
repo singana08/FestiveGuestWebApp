@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight, BookOpen, CalendarCheck, Check, ChevronDown, Flame, HeartHandshake, House, IndianRupee, MessageCircle,
@@ -11,7 +11,7 @@ import SankrantiVideo from '../components/story/SankrantiVideo';
 import { SANKRANTI_VIDEO } from '../components/story/sankrantiMedia';
 import { LICENCE_URL, SCENES, SCENE_ORDER } from '../components/story/sankrantiScenes';
 import { useLanguage } from '../i18n/LanguageContext';
-import { sankrantiCopy } from '../i18n/sankrantiCopy';
+import { sankrantiCopy, SANKRANTI_ENDS } from '../i18n/sankrantiCopy';
 import { homeCopy } from '../i18n/homeCopy';
 import useSEO from '../hooks/useSEO';
 import { PAGES } from '../seo/pages';
@@ -61,7 +61,7 @@ const MugguMark = ({ size = 48 }) => (
  * screen. The story walks through the festival — Bhogi, muggulu, Haridasulu, Gangireddulu, pindi vantalu, the harvest,
  * kites, Kanuma — then the page turns to joining. Desktop shows it at full size (not the site's usual 75–90%).
  */
-export default function Sankranti({ user }) {
+function SankrantiPage({ user }) {
   const { language, t } = useLanguage();
   const lang = language === 'te' ? 'te' : 'en'; // the top bar's choice, like every other page
   const c = sankrantiCopy[lang];
@@ -314,4 +314,9 @@ export default function Sankranti({ user }) {
       </div>
     </MotionConfig>
   );
+}
+
+/** After Mukkanuma (SANKRANTI_ENDS) the campaign is over, and /sankranti sends visitors to the home page. */
+export default function Sankranti(props) {
+  return new Date() < SANKRANTI_ENDS ? <SankrantiPage {...props} /> : <Navigate to="/" replace />;
 }

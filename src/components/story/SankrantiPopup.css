@@ -1,0 +1,86 @@
+/* The Sankranti popup on the home page (until 17 Jan 2027), in the join dialog's glass sheet (JoinModal.css).
+   Laid out by the screen's shape, not just its width:
+   - landscape (laptops, desktops; 760px+ wide): the story on the left, as large as the height allows, and the
+     words and buttons in a column beside it, so a wide but short window uses its width instead of shrinking;
+   - portrait and phones: title, story, buttons stacked (a bottom sheet on phones).
+   On phones a small card (.sk-card) comes up first and opens it. Prefix: sk- */
+
+.jm-sheet.sk-sheet { width: min(720px, 100%); }
+.sk-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; }
+
+.sk-grid {
+  position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "story" "actions";
+  gap: 1rem; padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.sk-head { grid-area: head; display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: center; padding-right: 3rem; }
+.jm-badge-icon.sk-badge { grid-row: span 2; width: 48px; height: 48px; border-radius: 15px; }
+.sk-kicker {
+  margin: 0; align-self: end; font: 700 0.74rem/1.2 'Inter', sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #ffc163;
+}
+.sk-title { margin: 0.15rem 0 0; align-self: start; font: 800 1.3rem/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.015em; color: #fff7f0; text-wrap: balance; }
+.sk-sub { grid-column: 1 / -1; margin: 0.6rem 0 0; font-size: 0.92rem; line-height: 1.5; color: rgba(255, 240, 230, 0.68); }
+
+.sk-story { grid-area: story; min-width: 0; }
+.hm-tale.sk-tale { max-width: none; margin: 0; padding: 0.5rem; border-radius: 20px; }
+
+.sk-actions { grid-area: actions; display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: flex-start; gap: 0.6rem; }
+.sk-actions .jm-btn { padding: 0.65rem 1.15rem; font-size: 0.9rem; }
+
+/* Landscape: story left, words and buttons right. The story is 0.569 × its width + 89px tall (captions included;
+   measured), so its width is set from the window's height to fill the sheet's 88vh without scrolling, and from the
+   window's width to leave room for the 260px column. */
+@media (min-width: 760px) and (orientation: landscape) {
+  .jm-sheet.sk-sheet { width: auto; max-width: calc(100vw - 2.5rem); }
+  .sk-grid {
+    --sk-story: min(860px, calc(154vh / var(--z, 1) - 232px), calc(100vw - 2.5rem - 350px));
+    grid-template-columns: var(--sk-story) 260px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "story head" "story actions";
+    column-gap: 1.5rem; row-gap: 1rem; padding: 1.25rem;
+  }
+  .sk-head { grid-template-columns: 1fr; padding: 0.25rem 2.5rem 0 0; }
+  .jm-badge-icon.sk-badge { grid-row: auto; margin-bottom: 1rem; }
+  .sk-story { align-self: center; }
+  .sk-actions { align-self: end; flex-direction: column; }
+  .sk-actions .jm-btn { width: 100%; }
+}
+
+/* Phones: a bottom sheet; the line under the title gives way to the story, and the buttons fill the width. */
+@media (max-width: 600px) {
+  .sk-grid { padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom)); gap: 0.85rem; }
+  .sk-close { top: 1.1rem; right: 0.85rem; width: 36px; height: 36px; }
+  .jm-badge-icon.sk-badge { width: 42px; height: 42px; border-radius: 13px; }
+  .sk-title { font-size: 1.05rem; }
+  .sk-sub { display: none; }
+  .hm-tale.sk-tale { padding: 0.3rem; border-radius: 16px; }
+  .sk-actions { flex-direction: column; }
+  .sk-actions .jm-btn { width: 100%; }
+}
+
+/* Phones: the card that opens the popup */
+.sk-card {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9000;
+  display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem 0.3rem 0.35rem 0.45rem;
+  border-radius: 18px; color: #fff7f0;
+  background: linear-gradient(160deg, rgba(43, 26, 70, 0.97), rgba(21, 11, 33, 0.97));
+  border: 1px solid rgba(255, 193, 99, 0.35);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.sk-card-open {
+  flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 0.7rem; padding: 0.25rem;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.sk-card-icon {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #3b1a00;
+  background: linear-gradient(145deg, #ffe2a8 0%, #ffb347 55%, #ff7a3d 100%);
+}
+.sk-card-text { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }
+.sk-card-text strong { font: 700 0.92rem/1.25 'Plus Jakarta Sans', sans-serif; }
+.sk-card-text small { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: #ffc163; }
+.sk-card-close {
+  flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: rgba(255, 240, 230, 0.7); cursor: pointer;
+}

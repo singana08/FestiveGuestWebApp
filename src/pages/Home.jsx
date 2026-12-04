@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import {
   motion, AnimatePresence, MotionConfig,
@@ -7,13 +7,13 @@ import {
 import {
   ArrowRight, Sparkles, MapPin, CalendarDays, CheckCircle2, BadgeCheck, ShieldCheck, Home as HomeIcon,
   Briefcase, Hospital, NotebookPen, Luggage, Flame, Building2, Smartphone, MessageCircle, Star,
-  Handshake, Compass, CalendarCheck, IndianRupee, IdCard,
+  Handshake, Compass, CalendarCheck, IndianRupee, IdCard, Play,
 } from 'lucide-react';
 import DisclaimerModal from '../components/DisclaimerModal';
-import SankrantiTale from '../components/story/SankrantiTale';
+import SankrantiPopup, { SankrantiCard, SankrantiKite } from '../components/story/SankrantiPopup';
 import { useLanguage } from '../i18n/LanguageContext';
 import { homeCopy } from '../i18n/homeCopy';
-import { sankrantiCopy } from '../i18n/sankrantiCopy';
+import { sankrantiCopy, SANKRANTI_ENDS } from '../i18n/sankrantiCopy';
 import useSEO from '../hooks/useSEO';
 import { PAGES } from '../seo/pages';
 import { CITIES as STAY_CITIES } from '../seo/cities';
@@ -24,8 +24,6 @@ const TILE_ICONS = { '💼': Briefcase, '🏥': Hospital, '📝': NotebookPen, '
 const TileIcon = ({ icon }) => { const Icon = TILE_ICONS[icon]; return Icon ? <Icon size={26} strokeWidth={1.75} /> : icon; };
 
 const EASE = [0.22, 1, 0.36, 1];
-// The Sankranti campaign banner shows until Kanuma is over.
-const SANKRANTI_UNTIL = new Date('2027-01-17T00:00:00+05:30');
 const TILT_SPRING = { stiffness: 110, damping: 18, mass: 0.6 };
 
 // ── Map data: rough lat/long → SVG coords (x = (lon-68)*14, y = (37-lat)*14) ──
@@ -218,7 +216,7 @@ const Home = ({ user }) => {
   useSEO(PAGES['/']);
   const { language, t } = useLanguage();
   const c = homeCopy[language] || homeCopy.en;
-  const tale = (sankrantiCopy[language] || sankrantiCopy.en).tale;
+  const sk = sankrantiCopy[language] || sankrantiCopy.en;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const reduce = useReducedMotion();
@@ -247,6 +245,21 @@ const Home = ({ user }) => {
     if (refCode) sessionStorage.setItem('pendingReferralCode', refCode.toUpperCase());
   }, [searchParams]);
 
+  // Sankranti, through 17 Jan 2027: the hero button opens the story popup. Once per visitor it also comes up by itself
+  // (on desktop the popup; on phones a small card that opens it, since a popup covering the page as a phone visitor
+  // arrives from Google can cost search ranking). Joining from it opens the join dialog once the popup has closed.
+  const sankrantiOn = new Date() < SANKRANTI_ENDS;
+  const [sankranti, setSankranti] = useState(null); // null | 'card' | 'popup'
+  const joinAfterSankranti = useRef(null);
+  useEffect(() => {
+    if (user || activeRole || new Date() >= SANKRANTI_ENDS || localStorage.getItem('sankrantiShown')) return;
+    const id = setTimeout(() => {
+      localStorage.setItem('sankrantiShown', '1');
+      setSankranti(window.matchMedia('(max-width: 768px)').matches ? 'card' : 'popup');
+    }, 2000);
+    return () => clearTimeout(id);
+  }, [user, activeRole]);
+
   const steps = howRole === 'guest' ? c.guestSteps : c.hostSteps;
   const enter = (delay) => ({
     initial: { opacity: 0, y: 24 },
@@ -267,13 +280,13 @@ const Home = ({ user }) => {
             <div className="hm-stars" aria-hidden="true" />
             <div className="hm-container hm-hero-grid">
               <div className="hm-hero-copy">
-                {new Date() < SANKRANTI_UNTIL && (
+                {sankrantiOn && (
                   <motion.div {...enter(0)}>
-                    <Link to="/sankranti" className="hm-sankranti" lang={language}>
-                      <svg className="hm-sankranti-kite" viewBox="0 0 24 32" width="20" height="27" aria-hidden="true"><path d="M12 1 L22 12 L12 24 L2 12 Z M12 1 V24 M2 12 H22 M12 24 q 4 3 0 7" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" /></svg>
-                      <span><strong>{(sankrantiCopy[language] || sankrantiCopy.en).banner}</strong><small>{(sankrantiCopy[language] || sankrantiCopy.en).bannerSub}</small></span>
-                      <ArrowRight size={16} />
-                    </Link>
+                    <button type="button" className="hm-sankranti" lang={language} onClick={() => setSankranti('popup')} aria-haspopup="dialog">
+                      <span className="hm-sankranti-kite"><SankrantiKite size={20} /></span>
+                      <span><strong>{sk.banner}</strong><small>{sk.tale.watch}</small></span>
+                      <Play size={15} fill="currentColor" />
+                    </button>
                   </motion.div>
                 )}
                 <motion.span className="hm-eyebrow hm-glass" {...enter(0.05)}>
@@ -318,21 +331,6 @@ const Home = ({ user }) => {
               </div>
 
               <HeroScene s={c.scene} interactive={finePointer && !reduce} />
-            </div>
-          </section>
-
-          {/* ═════════ A SANKRANTI STORY, in pictures ═════════ */}
-          <section className="hm-section" aria-labelledby="hm-tale-title">
-            <div className="hm-container">
-              <Reveal className="hm-head">
-                <span className="hm-eyebrow hm-glass">{tale.eyebrow}</span>
-                <h2 className="hm-h2" id="hm-tale-title">{tale.heading}</h2>
-                <p className="hm-lead">{tale.sub}</p>
-              </Reveal>
-              <div className="hm-glass hm-tale" lang={language}><SankrantiTale copy={tale} /></div>
-              <div className="hm-tale-cta">
-                <Link to="/sankranti" className="hm-btn hm-btn-primary">{tale.cta} <ArrowRight size={18} /></Link>
-              </div>
             </div>
           </section>
 
@@ -550,6 +548,21 @@ const Home = ({ user }) => {
         </div>
 
         <DisclaimerModal isOpen={!!activeRole} onClose={closeModal} selectedRole={activeRole || ''} />
+        {sankrantiOn && (
+          <>
+            <SankrantiPopup
+              open={sankranti === 'popup'} tale={sk.tale} language={language} user={user} boardLabel={t('goToPosts')}
+              onClose={() => setSankranti(null)}
+              onJoin={(role) => { joinAfterSankranti.current = role; setSankranti(null); }}
+              onBoard={() => navigate('/posts')}
+              onExited={() => { if (joinAfterSankranti.current) { setModalRole(joinAfterSankranti.current); joinAfterSankranti.current = null; } }}
+            />
+            <SankrantiCard
+              show={sankranti === 'card'} tale={sk.tale} banner={sk.banner} language={language}
+              onOpen={() => setSankranti('popup')} onDismiss={() => setSankranti(null)}
+            />
+          </>
+        )}
       </div>
     </MotionConfig>
   );

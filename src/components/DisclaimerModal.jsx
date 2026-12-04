@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { X, ShieldAlert, ArrowRight, Lock, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import useDialog from '../hooks/useDialog';
 import '../styles/JoinModal.css';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -73,37 +74,8 @@ const JoinSheet = ({ initialRole, onClose }) => {
     checkRef.current?.focus({ preventScroll: true });
   };
 
-  // Lock page scroll and make the page behind inert (no tabbing or screen
-  // reader focus behind the dialog); remember focus so it returns on close.
-  useEffect(() => {
-    const { body, documentElement: html } = document;
-    const appRoot = document.getElementById('root');
-    const prevFocus = document.activeElement;
-    const prev = { overflow: body.style.overflow, paddingRight: body.style.paddingRight, htmlOverflow: html.style.overflow };
-    const scrollbar = window.innerWidth - html.clientWidth;
-    body.style.overflow = 'hidden';
-    body.style.paddingRight = `${scrollbar}px`;
-    html.style.overflow = 'hidden';
-    appRoot?.setAttribute('inert', '');
-    // iOS ignores overflow:hidden for touch scrolling.
-    const blockTouch = (e) => { if (!e.target.closest('.jm-body')) e.preventDefault(); };
-    document.addEventListener('touchmove', blockTouch, { passive: false });
-    sheetRef.current?.focus();
-    return () => {
-      body.style.overflow = prev.overflow;
-      body.style.paddingRight = prev.paddingRight;
-      html.style.overflow = prev.htmlOverflow;
-      appRoot?.removeAttribute('inert');
-      document.removeEventListener('touchmove', blockTouch);
-      if (prevFocus instanceof HTMLElement && prevFocus.isConnected) prevFocus.focus();
-    };
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  // Page scroll locked and the page behind inert while open; Escape closes.
+  useDialog(sheetRef, onClose, '.jm-body');
 
   // Navigate only — don't also call onClose. The page unmounts on the route
   // change anyway, and onClose updates the URL itself, which would override

@@ -333,7 +333,6 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
 .hm-section { position: relative; padding: clamp(2.5rem, 5vw, 3.75rem) 0; }
 /* the Sankranti story film (SankrantiTale.jsx), framed like the one on /sankranti */
 .hm-tale { max-width: 960px; margin: 0 auto; padding: 0.75rem; border-radius: 28px; }
-.hm-tale-cta { display: flex; justify-content: center; margin-top: 1.75rem; }
 .hm-head { text-align: center; max-width: 44rem; margin: 0 auto clamp(2.25rem, 5vw, 3.5rem); }
 .hm .hm-h2 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
 .hm .hm-lead { margin-top: 0.8rem; font-size: 1rem; line-height: 1.7; }
@@ -618,9 +617,11 @@ body[lang='te'] .hm .hm-h1 { font-size: clamp(1.45rem, 6vw, 3rem); line-height: 
   background: linear-gradient(135deg, rgba(231, 192, 122, 0.12), rgba(231, 192, 122, 0.03));
   border: 1px solid rgba(231, 192, 122, 0.45); box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8);
   transition: transform 0.2s var(--hm-ease), border-color 0.2s;
+  font: inherit; text-align: left; cursor: pointer; /* a button: it opens the Sankranti story */
 }
 .hm .hm-sankranti:hover { transform: translateY(-2px); border-color: rgba(231, 192, 122, 0.85); }
-.hm-sankranti .hm-sankranti-kite { color: #e7c07a; }
+.hm-sankranti .hm-sankranti-kite { display: flex; }
+.hm-sankranti .hm-sankranti-kite svg { color: #e7c07a; }
 .hm-sankranti strong { display: block; font-size: 0.95rem; }
 .hm-sankranti small { display: block; font-size: 0.78rem; color: var(--hm-ink-mute); font-weight: 500; }
 .hm-sankranti svg { color: var(--hm-amber); flex-shrink: 0; }
