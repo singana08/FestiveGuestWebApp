@@ -1,0 +1,14 @@
+{
+  "name": "FestiveGuest",
+  "short_name": "FestiveGuest",
+  "description": "Stay with trusted local hosts across India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#150b21",
+  "theme_color": "#FF6B35",
+  "icons": [
+    { "src": "/apple-touch-icon.png?v=3", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

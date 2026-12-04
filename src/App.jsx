@@ -9,6 +9,8 @@ import InviteFriendsModal from './components/InviteFriendsModal';
 import SideNav from './components/SideNav';
 import FeedbackHost, { ErrorBoundary, LoaderHost } from './components/Feedback';
 import { ask, toast, loadingStarted, loadingDone } from './utils/feedback';
+import PushPrompt from './components/PushPrompt';
+import { syncPush, forgetDevice } from './utils/push';
 // Not lazy: it's the landing page, so it renders straight away on a first
 // visit instead of showing a loading spinner while its chunk downloads.
 import Home from './pages/Home';
@@ -143,6 +145,9 @@ const AppContent = () => {
     if (message) { sessionStorage.removeItem('fg-toast'); toast(message); }
   }, []);
 
+  // A device with notifications allowed sends them to whoever is signed in on it now.
+  useEffect(() => { if (user?.token) syncPush(); }, [user?.token]);
+
   // Follow logins/logouts made in other tabs.
   useEffect(() => {
     const handleStorage = () => setUser(readStoredUser());
@@ -200,6 +205,8 @@ const AppContent = () => {
 
   const logout = async () => {
     if (!(await ask({ title: 'Log out of FestiveGuest?', text: 'You’ll need to sign in again to see your posts and chats.', icon: <LogOut size={20} />, confirmLabel: t('logout'), cancelLabel: t('cancel'), danger: true }))) return;
+    // Their notifications stop coming to this device (at most a 2-second wait, so logging out never hangs).
+    await Promise.race([forgetDevice(), new Promise((r) => setTimeout(r, 2000))]);
     localStorage.clear();
     setUser(null);
     window.location.href = '/login';
@@ -345,6 +352,7 @@ const AppContent = () => {
       </main>
 
       <LoaderHost />
+      {user && <PushPrompt />}
 
       {/* ── Invite Friends Modal ── */}
       <AnimatePresence>

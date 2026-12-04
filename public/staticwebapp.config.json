@@ -72,7 +72,8 @@
     "exclude": ["/images/*.{png,jpg,ico,svg}", "/css/*", "/robots.txt", "/sitemap.xml", "/assets/*"]
   },
   "mimeTypes": {
-    ".json": "text/json"
+    ".json": "text/json",
+    ".webmanifest": "application/manifest+json"
   },
   "globalHeaders": {
     "Access-Control-Allow-Origin": "*",

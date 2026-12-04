@@ -15,6 +15,7 @@ import GalleryEditor from '../components/GalleryEditor';
 import { LoadError } from '../components/Feedback';
 import UpcomingTrip from '../components/UpcomingTrip';
 import DeleteAccount from '../components/DeleteAccount';
+import { PushDeviceRow } from '../components/PushPrompt';
 import { toJpeg, putJpeg } from '../utils/image';
 import { VerifiedChip, TrustChip } from '../components/VerifiedBadge';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -405,6 +406,7 @@ function Profile() {
                     const on = ALERT_NAMES.filter(([key]) => user.notificationPreferences?.[key] !== false).map(([, name]) => name);
                     return <strong className={on.length ? 'is-on' : ''}>{on.length ? on.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Off'}</strong>;
                   })()}</li>
+                  <PushDeviceRow />
                 </ul>
                 <p className="pf-private"><ShieldCheck size={13} /> Your email and phone are never shown on posts.</p>
               </motion.section>

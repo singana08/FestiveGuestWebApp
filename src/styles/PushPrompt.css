@@ -1,0 +1,33 @@
+/* The "Don't miss a reply" card (PushPrompt.jsx): bottom-right on desktop, above the tab bar on phones. Prefix: pp- */
+.pp {
+  position: fixed; right: 24px; bottom: 24px; z-index: 950; width: min(380px, calc(100vw - 24px));
+  display: flex; gap: 0.85rem; padding: 1rem 2.4rem 1rem 1rem;
+  border-radius: 18px; color: #fff7f0; font-family: 'Inter', sans-serif;
+  background: linear-gradient(160deg, rgba(43, 26, 70, 0.98), rgba(21, 11, 33, 0.98));
+  border: 1px solid rgba(255, 193, 99, 0.35);
+  box-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.pp-icon {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #3b1a00;
+  background: linear-gradient(145deg, #ffe2a8 0%, #ffb347 55%, #ff7a3d 100%);
+}
+.pp-text strong { display: block; font: 700 0.98rem/1.3 'Plus Jakarta Sans', sans-serif; }
+.pp-text p { margin: 0.3rem 0 0.8rem; font-size: 0.86rem; line-height: 1.45; color: rgba(255, 240, 230, 0.72); }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pp-btn {
+  padding: 0.5rem 0.95rem; border-radius: 999px; cursor: pointer; font: 700 0.85rem 'Plus Jakarta Sans', sans-serif;
+  color: #fff7f0; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.pp-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.pp-btn-primary { color: #2a1206; border: 0; background: linear-gradient(135deg, #ffd38a 0%, #ff9a4d 45%, #ff6b35 100%); }
+.pp-btn-primary:hover { background: linear-gradient(135deg, #ffd38a 0%, #ff9a4d 45%, #ff6b35 100%); filter: brightness(1.06); }
+.pp-btn:disabled { opacity: 0.6; cursor: wait; }
+.pp-close {
+  position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: rgba(255, 240, 230, 0.6); cursor: pointer;
+}
+
+/* phones: above the bottom tab bar */
+@media (max-width: 767px) {
+  .pp { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
